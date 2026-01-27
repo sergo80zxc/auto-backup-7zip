@@ -1,0 +1,103 @@
+===================================================================================
+  CONSOLE OUTPUT — SUCCESSFUL EXECUTION (English Version)
+===================================================================================
+
+This file contains a text copy of the console output from a successful execution
+of the auto-backup-7zip_en.bat script
+
+---
+
+WINDOW TITLE:
+-------------
+Backup Process — auto-backup-7zip
+
+---
+
+CONSOLE SETTINGS:
+-----------------
+Background: Black (RGB: 0, 0, 0)
+Text Color: Cyan (RGB: 0, 255, 255)
+Font: Consolas or Lucida Console
+
+---
+
+CONSOLE OUTPUT:
+---------------
+
+ ***********************************
+     STARTING BACKUP PROCESS
+ ***********************************
+
+
+7-Zip 25.01 (x64) : Copyright (c) 1999-2025 Igor Pavlov : 2025-08-03
+
+Scanning the drive:
+1 folder, 20 files, 951811411 bytes (908 MiB)
+
+Creating archive: D:\test_backup\backup-2026-01-17_15-28-54.7z
+
+Add new data to archive: 1 folder, 20 files, 951811411 bytes (908 MiB)
+
+
+Files read from disk: 20
+Archive size: 789335749 bytes (753 MiB)
+Everything is Ok
+
+
+ ***********************************
+    BACKUP PROCESS COMPLETED
+ ***********************************
+
+
+---
+
+EXECUTION STATUS:
+-----------------
+✅ Script completed successfully
+✅ Archive created: backup-2026-01-17_15-28-54.7z
+✅ Archive size: 753 MiB
+✅ Files processed: 20
+✅ Source size: 908 MiB
+✅ Compression ratio: ~17% (753/908)
+⏱️  Window will close automatically in 10 seconds
+
+---
+
+KEY VISUAL ELEMENTS:
+--------------------
+✓ Cyan text on black background (professional appearance)
+✓ Start banner clearly visible
+✓ 7-Zip version and copyright information
+✓ Progress information (files being scanned)
+✓ Archive creation path shown
+✓ Compression statistics displayed
+✓ "Everything is Ok" confirmation message
+✓ End banner clearly visible
+✓ Window title shows utility name
+
+---
+
+USER EXPERIENCE:
+----------------
+- User can clearly see the backup is running
+- Progress is visible (files being processed)
+- Final status "Everything is Ok" confirms success
+- User has 10 seconds to review output before window closes
+- All messages in English (auto-backup-7zip_en.bat)
+
+---
+
+WHAT THIS DEMONSTRATES:
+-----------------------
+✓ Script executes without errors
+✓ Console output is clear and readable
+✓ Archive name follows correct format (backup-YYYY-MM-DD_HH-mm-ss.7z)
+✓ User receives feedback at start, during, and at end of process
+✓ English version works identically to Russian version
+
+---
+
+File: console_output_en.txt
+Version: 1.0
+Date: 2026-01-17
+Author: Sergey Gulyaev

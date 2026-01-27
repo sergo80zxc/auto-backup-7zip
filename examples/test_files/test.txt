@@ -1,0 +1,38 @@
+This is a test file for auto-backup-7zip.
+
+Purpose:
+--------
+This file is used to test the basic backup functionality.
+
+Contents:
+---------
+- Plain ASCII text
+- No special characters
+- Simple content for easy verification
+
+How to Use:
+-----------
+1. Copy this file to your SOURCE_DIR folder
+2. Run the backup script (auto-backup-7zip-ru.bat or auto-backup-7zip-en.bat)
+3. Open the created archive in 7-Zip File Manager
+4. Verify this file is included in the archive
+5. Extract the archive and compare with original
+
+Expected Result:
+----------------
+This file should appear in the archive with the same name and content.
+
+---
+
+Test Data:
+----------
+File name: test.txt
+File size: ~1 KB
+Encoding: UTF-8
+Type: Plain text
+
+---
+
+Project: auto-backup-7zip v1.0
+Author: Sergey Gulyaev
+Date: 2026-01-04

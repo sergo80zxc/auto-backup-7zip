@@ -49,12 +49,30 @@ The following conditions must be met for the correct operation of v1.0 (Happy Pa
 - **Performance:** Not regulated in v1.0.
 
 ## 6. Constraints v1.0
-- The script does not support copying files locked by other processes (the `-ssw` flag is absent).
-- No path existence verification.
-- No execution error handling.
-- No logging.
-- No archive rotation.
-- No password protection or CPU settings.
+
+This is an MVP (Minimum Viable Product) with basic functionality.
+
+**MVP Architectural Decisions:**
+- No path existence verification before execution.
+- No handling of 7-Zip return code.
+- Script exit code is always 0.
+- No input data validation.
+
+**Functional Limitations:**
+- No archive rotation (automatic deletion of old backups).
+- No password protection for archives.
+- No compression level configuration.
+- No CPU usage control settings.
+- Script does not support copying files locked by other processes (no `-ssw` flag).
+- No logging of results to file.
+
+**Known UX Behaviors:**
+- When archiving empty folder, empty archive is created without warning (see BUG-002).
+- On execution error, completion banner is still displayed (no error checking).
+
+**Project Evolution:**  
+Future versions will add functionality based on user feedback.  
+Priorities and timelines are determined iteratively.
 
 ## 7. Acceptance Criteria
 - The archive is created in the destination folder (`TARGET_DIR`).
@@ -69,7 +87,7 @@ The following conditions must be met for the correct operation of v1.0 (Happy Pa
   3. The console displays the 7-Zip operation log. Upon success, the status "Everything is Ok" is shown.
   4. After a pause, the window closes.
 - **UC-02: Violation of Launch Conditions**
-  - If the path to 7-Zip is incorrect or permissions are lacking, the system outputs a standard error to the console; the archive is not created, the backup process is interrupted, and no new archive file appears in the target folder.
+  - If paths to 7-Zip or folders are incorrect, 7-Zip outputs an error message to the console. The script continues execution and shows completion banner regardless of result. Script exit code is always 0. Archive is not created if 7-Zip fails.
 - **UC-03: File Occupied by Another Process**
   - If one or more files in `SOURCE_DIR` are open in other programs, the backup process may be completed partially or with an error (according to v1.0 constraints).
 

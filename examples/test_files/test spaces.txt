@@ -1,0 +1,67 @@
+This is a test file with spaces in its filename.
+
+Purpose:
+--------
+This file is used to test proper handling of filenames containing spaces.
+
+Filename: "test spaces.txt" (note the spaces)
+
+Why This Matters:
+-----------------
+Many Windows paths and filenames contain spaces:
+- C:\Program Files\
+- C:\Users\John Smith\Documents\
+- my document.docx
+- project report 2025.pdf
+
+If the script cannot handle spaces correctly, it will fail with these common
+file and folder names.
+
+How to Use:
+-----------
+1. Copy this file to your SOURCE_DIR folder
+2. Run the backup script
+3. Open the created archive
+4. Verify this filename appears as "test spaces.txt" (with spaces preserved)
+5. Extract and verify content is intact
+
+Expected Result:
+----------------
+✓ Filename preserved: "test spaces.txt" (NOT "test" or "testspaces.txt")
+✓ Content preserved: This text appears correctly
+✓ No errors during archiving
+
+Technical Details:
+------------------
+The script must use quoted variables:
+  set "SOURCE_DIR=C:\My Folder"    ← CORRECT
+  set SOURCE_DIR=C:\My Folder      ← WRONG (splits at space)
+
+CMD interprets spaces as delimiters, so paths must be quoted.
+
+Common Issues if Not Handled:
+------------------------------
+❌ "C:\My Folder" becomes "C:\My" (rest is ignored)
+❌ Error: "The system cannot find the path specified"
+❌ Error: "'Folder' is not recognized as a command"
+
+Test Cases:
+-----------
+✓ Single space: "test file.txt"
+✓ Multiple spaces: "test  file  name.txt"
+✓ Leading space: " test.txt" (unusual but valid)
+✓ Trailing space: "test.txt " (unusual but valid)
+
+---
+
+Project: auto-backup-7zip v1.0
+Author: Sergey Gulyaev
+Date: 2026-01-04
+
+File Properties:
+----------------
+Name: test spaces.txt
+Size: ~2 KB
+Type: Plain text
+Encoding: UTF-8
+Spaces in name: 2 (between "test" and "spaces", and "spaces" and ".txt")
