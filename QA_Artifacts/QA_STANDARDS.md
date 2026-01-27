@@ -263,7 +263,46 @@ Every bug must have:
 
 ---
 
-## 10. References
+## 10. Version Compatibility Policy
+
+### Backward Compatibility Rules
+
+When a new version (e.g., v2.0) is released, previous version artifacts (v1.0) may be updated **only** for the following reasons:
+
+**Allowed updates to v1.0 artifacts:**
+1. **Traceability improvements** — adding links to new v2.0 requirements (REQ-XXX) in v1.0 test cases
+2. **Format unification** — standardizing document structure to match current templates
+3. **Bug fixes in documentation** — correcting typos, broken links, or formatting issues
+4. **Cross-version validation** — adding v2.0 validations that now apply to v1.0 test scenarios
+
+**NOT allowed:**
+1. Changing functional requirements content (v1.0 REQ descriptions)
+2. Changing test case logic or steps (v1.0 TC scenarios)
+3. Modifying acceptance criteria of v1.0 requirements
+4. Removing or renaming v1.0 artifacts
+
+### Rationale
+
+This policy allows maintaining a **living traceability matrix** while preserving the **functional integrity** of previous versions. When v2.0 adds new validations (e.g., REQ-017 path validation), v1.0 test cases may reference these requirements because those validations now run during v1.0 tests execution in v2.0 codebase.
+
+### Example (v2.0 project)
+
+**v1.0 TC-001** was updated to include:
+- `REQ-017` (SOURCE_DIR validation) — added in v2.0
+- `REQ-018` (SOURCE_DIR not empty) — added in v2.0  
+- `REQ-019` (7-Zip existence check) — added in v2.0
+
+This is **allowed** because:
+- TC-001 test steps remain identical to v1.0
+- These validations now execute when TC-001 runs in v2.0
+- It improves traceability without changing test functionality
+
+**Documented:** 2026-01-12  
+**Applies to:** v2.0 and all future versions
+
+---
+
+## 11. References
 
 - [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 - [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
@@ -272,6 +311,6 @@ Every bug must have:
 
 ---
 
-**Version:** 1.0  
-**Last Updated:** 2026-01-04  
+**Version:** 2.0  
+**Last Updated:** 2026-01-12  
 **Author:** Sergey Gulyaev

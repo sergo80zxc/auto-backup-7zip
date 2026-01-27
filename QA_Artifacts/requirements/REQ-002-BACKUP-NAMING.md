@@ -69,6 +69,8 @@ The archive name must follow a specific format that allows easy sorting and iden
 
 ## Related Test Cases
 
+- TC-001 BACKUP-DEFAULT
+- TC-002 BACKUP-CUSTOM-PATHS
 - TC-005 BACKUP-NAMING-FORMAT
 
 ---

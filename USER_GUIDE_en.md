@@ -1,7 +1,7 @@
-# User Guide — Auto Backup 7zip v1.0
+# User Guide — Auto Backup 7zip v2.0
 
-**Version:** 1.0  
-**Date:** 2026-01-04  
+**Version:** 2.0  
+**Date:** 2026-01-11  
 **Author:** Sergey Gulyaev
 
 ---
@@ -16,7 +16,7 @@
 6. [Usage Examples](#6-usage-examples)
 7. [Troubleshooting](#7-troubleshooting)
 8. [Known Limitations](#8-known-limitations)
-9. [Frequently Asked Questions](#9-frequently-asked-questions)
+9. [FAQ](#9-faq)
 10. [Support](#10-support)
 
 ---
@@ -27,23 +27,33 @@
 
 **Auto Backup 7zip** is a simple and reliable utility for automatic backup of your files and folders in `.7z` (7-Zip) format.
 
-### 1.2 What is it for?
+### 1.2 Why do you need it?
 
 The program solves the following tasks:
 
 - **Backup automation** — no need to manually archive files
-- **Organized storage** — each archive has unique name with date and time
+- **Organized storage** — each archive has a unique name with date and time
 - **Space saving** — `.7z` format provides high compression ratio
-- **Ease of use** — configure once, use continuously
+- **Ease of use** — configure once, use constantly
 
-### 1.3 Key Features v1.0
+### 1.3 Key Features v2.0
 
+**Base functionality (v1.0):**
 - ✅ Create `.7z` archives (7-Zip format)
-- ✅ Automatic naming: `backup-YYYY-MM-DD_HH-mm-ss.7z`
-- ✅ 5 configurable parameters
-- ✅ Support for Cyrillic characters in paths and filenames
+- ✅ Automatic name: `backup-YYYY-MM-DD_HH-mm-ss.7z`
+- ✅ Support for Cyrillic in paths and filenames
 - ✅ Support for spaces in paths
 - ✅ Russian and English versions
+
+**New in v2.0:**
+- ✅ **Archive rotation** — automatic deletion of old copies (MAX_ARCHIVES)
+- ✅ **Compression settings** — 4 levels from fast to maximum (COMPRESSION_LEVEL)
+- ✅ **CPU control** — LOW/HALF/FULL to control processor load (CPU_LOAD)
+- ✅ **Password protection** — optional AES-256 encryption (ARCHIVE_PASSWORD)
+- ✅ **Settings validation** — check all parameters before execution
+- ✅ **Path validation** — check existence of folders and files
+- ✅ **Error handling** — informative messages and proper exit codes
+- ✅ Total: **9 configurable parameters** (was 5 in v1.0)
 
 ---
 
@@ -54,7 +64,7 @@ The program solves the following tasks:
 - **Windows 10** (64-bit) or higher
 - **Windows 11** (64-bit)
 
-**Note:** Windows 7/8/8.1 may work but were not tested.
+**Note:** Windows 7/8/8.1 may work but are not tested.
 
 ### 2.2 Required Software
 
@@ -63,80 +73,50 @@ The program solves the following tasks:
   - Size: ~1.5 MB
   - Free software
 
-- **PowerShell** (built-in on Windows 10/11)
-  - Used to generate date and time in archive filename
-  - Check availability: open CMD and type `powershell -v`
-  - PowerShell is installed by default on Windows 10/11
+- **PowerShell** (built into Windows 10/11)
+  - Used to generate date and time in archive name
+  - Availability check: open CMD and enter `powershell -v`
+  - PowerShell is installed by default in Windows 10/11
 
 ### 2.3 Disk Space
 
-- For script itself: ~5 KB
+- For the script itself: ~5 KB
 - For archives: depends on source data size and compression ratio
   - Usually `.7z` archive takes 30-70% of original size
 
 ### 2.4 Access Rights
 
-- Read permissions for source folder (SOURCE_DIR)
-- Write permissions for destination folder (TARGET_DIR)
+- Read permissions in source folder (SOURCE_DIR)
+- Write permissions in destination folder (TARGET_DIR)
 
 ---
 
 ## 3. Installation and Setup
 
-### 3.1 Installing 7-Zip
+### 3.1 Download 7-Zip
 
-**Step 1:** Download 7-Zip
+1. Open https://www.7-zip.org/
+2. Download **7-Zip 64-bit** version for Windows
+3. Run installer
+4. Follow installation wizard
+5. Remember installation path (usually `C:\Program Files\7-Zip\`)
 
-- Open https://www.7-zip.org/
-- Download Windows version (64-bit x64)
-- File size: about 1.5 MB
+### 3.2 Download Script
 
-**Step 2:** Install the program
+1. Download both files:
+   - `auto-backup-7zip_en.bat` (English version)
+   - `auto-backup-7zip_ru.bat` (Russian version)
+2. Save to any folder (e.g., `C:\Scripts\`)
 
-- Run downloaded file `7z2301-x64.exe` (or newer)
-- Click "Install"
-- Default installation path: `C:\Program Files\7-Zip\`
-- This path will be needed in script configuration
+### 3.3 First Setup
 
-**Step 3:** Verify installation
+**Important:** Before first run, you MUST configure the script!
 
-- Open `C:\Program Files\7-Zip\`
-- Verify that `7z.exe` file exists
-
-### 3.2 Downloading the Script
-
-**Option A:** From GitHub repository
-
-```
-1. Navigate to project page
-2. Download needed version:
-   - auto-backup-7zip_ru.bat (Russian interface)
-   - auto-backup-7zip_en.bat (English interface)
-3. Save to convenient location (e.g., C:\Scripts\)
-```
-
-**Option B:** Create file manually
-
-```
-1. Create text file
-2. Copy script contents
-3. Save as auto-backup-7zip_en.bat
-4. Ensure extension is .bat, not .txt
-```
-
-### 3.3 Creating Folders
-
-**Create two folders:**
-
-1. **Source folder** (where files to backup are)
-   - Example: `C:\MyDocuments`
-   - Put files you want to archive there
-
-2. **Destination folder** (where archives will be saved)
-   - Example: `D:\Backups`
-   - Archives will be saved there
-
-**Tip:** Better to store archives on different drive (not C:), so if system drive fails you still have backups.
+1. Right-click on `auto-backup-7zip_en.bat`
+2. Select **Edit** (opens in Notepad)
+3. Configure variables (see Section 4)
+4. **File → Save**
+5. Close Notepad
 
 ---
 
@@ -150,7 +130,7 @@ The program solves the following tasks:
 
 ### 4.2 Configurable Variables
 
-In file find **SETTINGS** section (approximately lines 33-38):
+In the file, find the **SETTINGS** section (approximately lines 33-43):
 
 ```batch
 :: =============  SETTINGS  ==================
@@ -160,13 +140,19 @@ set "TARGET_DIR=D:\test_backup"
 set "SEVEN_ZIP_PATH=C:\Program Files\7-Zip\7z.exe"
 set "ARCHIVE_NAME=backup"
 set "DELAY_SECONDS=10"
+
+:: ============ New settings v2.0 ===========
+set "MAX_ARCHIVES=3"
+set "COMPRESSION_LEVEL=-mx1"
+set "CPU_LOAD=LOW"
+set "ARCHIVE_PASSWORD="
 ```
 
-### 4.3 Variables Description
+### 4.3 Variable Descriptions
 
 #### SOURCE_DIR — Folder to Archive
 
-**What is it:**  
+**What it is:**  
 Path to folder whose contents you want to archive.
 
 **Example:**
@@ -183,7 +169,7 @@ set "SOURCE_DIR=C:\MyDocuments"
 
 #### TARGET_DIR — Folder to Save Archives
 
-**What is it:**  
+**What it is:**  
 Path to folder where created archives will be saved.
 
 **Example:**
@@ -192,7 +178,7 @@ set "TARGET_DIR=D:\Backups"
 ```
 
 **Important:**
-- Folder must exist
+- If folder doesn't exist, it will be created automatically (v2.0 feature)
 - You must have write permissions
 - Check available free space
 
@@ -200,7 +186,7 @@ set "TARGET_DIR=D:\Backups"
 
 #### SEVEN_ZIP_PATH — Path to 7-Zip Archiver
 
-**What is it:**  
+**What it is:**  
 Full path to `7z.exe` executable file.
 
 **Standard path:**
@@ -208,12 +194,12 @@ Full path to `7z.exe` executable file.
 set "SEVEN_ZIP_PATH=C:\Program Files\7-Zip\7z.exe"
 ```
 
-**If installed to different location:**
+**If installed in different location:**
 ```batch
 set "SEVEN_ZIP_PATH=D:\Tools\7-Zip\7z.exe"
 ```
 
-**How to verify:**
+**How to check:**
 - Open folder `C:\Program Files\7-Zip\`
 - Find file `7z.exe`
 - If file doesn't exist — 7-Zip is not installed
@@ -222,7 +208,7 @@ set "SEVEN_ZIP_PATH=D:\Tools\7-Zip\7z.exe"
 
 #### ARCHIVE_NAME — Archive Name
 
-**What is it:**  
+**What it is:**  
 Base name for archive (without extension and without date/time).
 
 **Example:**
@@ -231,25 +217,25 @@ set "ARCHIVE_NAME=backup"
 ```
 
 **Result:**  
-Will create file: `backup-2026-01-04_14-30-15.7z`
+File will be created: `backup-2026-01-11_14-30-15.7z`
 
 **Other examples:**
 ```batch
-set "ARCHIVE_NAME=documents"    → documents-2026-01-04_14-30-15.7z
-set "ARCHIVE_NAME=photos"       → photos-2026-01-04_14-30-15.7z
-set "ARCHIVE_NAME=work"         → work-2026-01-04_14-30-15.7z
+set "ARCHIVE_NAME=documents"    → documents-2026-01-11_14-30-15.7z
+set "ARCHIVE_NAME=photos"       → photos-2026-01-11_14-30-15.7z
+set "ARCHIVE_NAME=work"         → work-2026-01-11_14-30-15.7z
 ```
 
 **Important:**
 - Don't use special characters: `\ / : * ? " < > |`
-- Can use Cyrillic: allowed but may cause issues on some systems
+- Cyrillic is supported for Unicode paths (see TC-003 for examples)
 
 ---
 
 #### DELAY_SECONDS — Window Close Delay
 
-**What is it:**  
-Time (in seconds) before automatic window close.
+**What it is:**  
+Time (in seconds) before automatic program window close.
 
 **Example:**
 ```batch
@@ -258,38 +244,142 @@ set "DELAY_SECONDS=10"
 
 **Values:**
 - `0` — window closes instantly
-- `5` — 5 seconds delay
-- `10` — 10 seconds delay (recommended)
-- `30` — 30 seconds delay
+- `5` — 5 second delay
+- `10` — 10 second delay (recommended)
+- `30` — 30 second delay
 
 **Why needed:**  
-To give you time to see completion message and verify everything succeeded.
+So you have time to see completion message and verify everything went well.
 
 **Tip:**  
-If running script via Task Scheduler, can set to `0` — window will close immediately.
+If running script via Task Scheduler, you can set `0` — window will close immediately.
 
-### 4.4 Complete Configuration Example
+---
 
-**Task:**  
-Archive folder `C:\Users\Sergey\Documents` to `D:\MyBackups` with name `documents`.
+#### MAX_ARCHIVES — Number of Stored Archives (v2.0)
 
-**Configuration:**
+**What it is:**  
+Maximum number of archives that will be stored in TARGET_DIR. When creating a new archive, if their count exceeds MAX_ARCHIVES, the oldest one is automatically deleted.
+
+**Example:**
 ```batch
-set "SOURCE_DIR=C:\Users\Sergey\Documents"
-set "TARGET_DIR=D:\MyBackups"
-set "SEVEN_ZIP_PATH=C:\Program Files\7-Zip\7z.exe"
-set "ARCHIVE_NAME=documents"
-set "DELAY_SECONDS=10"
+set "MAX_ARCHIVES=3"
 ```
 
-**Result:**  
-Will create file: `D:\MyBackups\documents-2026-01-04_14-30-15.7z`
+**How it works:**
+1. 1st archive created → 1 archive in folder
+2. 2nd archive created → 2 archives in folder
+3. 3rd archive created → 3 archives in folder (limit reached)
+4. 4th archive created → oldest (1st) deleted, 3 archives remain
 
-### 4.5 Saving Changes
+**Recommended values:**
+- `1` — only latest copy (minimum space)
+- `3` — **recommended** (balance space/safety)
+- `7` — weekly archive (one per day)
+- `30` — monthly archive
 
-1. After editing press **File → Save** (or Ctrl+S)
-2. Close Notepad
-3. Script is now ready to use
+**IMPORTANT:**  
+Script manages ALL archives matching `%ARCHIVE_NAME%-*.7z` pattern in TARGET_DIR. Make sure there are no "external" archives with the same prefix in the folder.
+
+---
+
+#### COMPRESSION_LEVEL — Compression Level (v2.0)
+
+**What it is:**  
+Determines compression ratio and archive creation speed.
+
+**Available values:**
+
+```batch
+set "COMPRESSION_LEVEL=-mx0"    # No compression (Store) — fastest
+set "COMPRESSION_LEVEL=-mx1"    # Fast compression — RECOMMENDED
+set "COMPRESSION_LEVEL=-mx5"    # Normal compression
+set "COMPRESSION_LEVEL=-mx9"    # Maximum compression — slowest
+```
+
+**Comparison (for 100 MB files):**
+
+| Level | Archive Size | Time | When to Use |
+|-------|-------------|------|-------------|
+| -mx0  | ~100 MB     | 5 sec| Archive for transfer, speed over size |
+| -mx1  | ~50-70 MB   | 15 sec| **Daily use** (default) |
+| -mx5  | ~30-50 MB   | 45 sec| Size important, time not critical |
+| -mx9  | ~25-40 MB   | 3 min| Long-term storage, minimum size |
+
+**Recommendation:**  
+Use `-mx1` (default) — optimal balance of speed and compression.
+
+---
+
+#### CPU_LOAD — Processor Load (v2.0)
+
+**What it is:**  
+Controls how many CPU threads 7-Zip uses during archiving.
+
+**Available values:**
+
+```batch
+set "CPU_LOAD=LOW"     # 2 threads — background work (recommended)
+set "CPU_LOAD=HALF"    # 4 threads — moderate load
+set "CPU_LOAD=FULL"    # All threads — maximum speed
+```
+
+**Comparison:**
+
+| Mode | Threads | CPU Load | Speed | When to Use |
+|------|---------|----------|-------|-------------|
+| LOW  | 2       | ~20-30%  | Slow  | **While working** on computer |
+| HALF | 4       | ~50-60%  | Medium| Less important background tasks |
+| FULL | All     | ~100%    | Fast  | At night when computer not in use |
+
+**Recommendation:**  
+- `LOW` (default) — if running manually while working
+- `FULL` — if configured auto-run at night via Task Scheduler
+
+---
+
+#### ARCHIVE_PASSWORD — Archive Password (v2.0)
+
+**What it is:**  
+Optional password for AES-256 archive encryption.
+
+**Example:**
+```batch
+set "ARCHIVE_PASSWORD="                    # Empty = no password (default)
+set "ARCHIVE_PASSWORD=MySecure_2026"       # With password
+```
+
+**How it works:**
+- **Empty password** — archive created without encryption (faster, standard behavior)
+- **With password** — archive encrypted with AES-256, files and file list hidden
+
+**Allowed characters:**
+- Latin letters: `a-z`, `A-Z`
+- Digits: `0-9`
+- Underscore: `_`
+
+**Examples of correct passwords:**
+```batch
+set "ARCHIVE_PASSWORD=Pass123"
+set "ARCHIVE_PASSWORD=My_Secure_Backup_2026"
+set "ARCHIVE_PASSWORD=Work_Archive_Jan2026"
+```
+
+**Examples of INCORRECT passwords:**
+```batch
+set "ARCHIVE_PASSWORD=My Pass"             # ❌ Spaces forbidden
+set "ARCHIVE_PASSWORD=Parol123"            # ❌ Non-Latin forbidden (use Latin only)
+set "ARCHIVE_PASSWORD=Pass@2026"           # ❌ Special chars forbidden
+```
+
+**IMPORTANT:**
+- **DON'T FORGET THE PASSWORD!** Without password, archive cannot be opened!
+- Write password in secure place (e.g., password manager)
+- Use long passwords (10+ characters) for better security
+
+**Recommendation:**
+- For regular backups: leave empty (no password)
+- For confidential data: use strong password
 
 ---
 
@@ -297,269 +387,220 @@ Will create file: `D:\MyBackups\documents-2026-01-04_14-30-15.7z`
 
 ### 5.1 Manual Run
 
-**Method 1: Double Click**
-
-1. Find file `auto-backup-7zip_en.bat`
-2. Double-click it
-3. Console window will open
-4. Archiving process will start automatically
-5. Wait for completion message
-6. Window will close after specified time (DELAY_SECONDS)
-
-**What you will see:**
-
-```
- ***********************************
-     STARTING BACKUP PROCESS
- ***********************************
-
-[7-Zip archiving process...]
-
- ***********************************
-     BACKUP PROCESS COMPLETED
- ***********************************
-```
+**Method 1: Double-click**
+1. Double-click `auto-backup-7zip_en.bat`
+2. Console window opens
+3. Script displays validation messages
+4. Archive is created
+5. Window closes after DELAY_SECONDS
 
 **Method 2: From Command Line**
-
-1. Open Command Prompt (cmd.exe)
+1. Open CMD (Command Prompt)
 2. Navigate to script folder:
-   ```
+   ```cmd
    cd C:\Scripts
    ```
 3. Run:
-   ```
+   ```cmd
    auto-backup-7zip_en.bat
    ```
 
-### 5.2 Automatic Scheduled Run
+### 5.2 What You'll See
 
-Use **Windows Task Scheduler** for automatic script execution.
+**Successful execution (v2.0):**
+```
+========================================
+   AUTO BACKUP 7ZIP - START
+========================================
 
-**Step 1: Open Task Scheduler**
+---------- VALIDATION ----------
 
-- Press Win+R
-- Type: `taskschd.msc`
-- Press Enter
+* OK: DELAY_SECONDS = "10" (numeric format)
+* OK: MAX_ARCHIVES = "3" (numeric, >= 1)
+* OK: ARCHIVE_PASSWORD has valid characters
+* OK: COMPRESSION_LEVEL = "-mx1" (valid)
+* OK: CPU_LOAD = "LOW" (valid, mapped to -mmt2)
+* OK: Source folder exists: "C:\test_source"
+* OK: Source folder has data for archiving
+* OK: 7-Zip found: "C:\Program Files\7-Zip\7z.exe"
+* OK: Target folder exists: "D:\test_backup"
 
-**Step 2: Create New Task**
+---------- ARCHIVING ----------
 
-- In right panel: **Actions → Create Basic Task**
-- Name: `Backup Documents Daily`
-- Description: `Daily archiving of documents`
-- Click **Next**
+Archive: backup-2026-01-11_14-30-15.7z
+Creating archive...
+[7-Zip output...]
+Everything is Ok
 
-**Step 3: Trigger (When to Run)**
+* OK: Archive created successfully!
 
-Choose one option:
+---------- ROTATION ----------
 
-- **Daily** — every day at specified time
-- **Weekly** — on selected days of week
-- **Monthly** — on specific days of month
+* Total archives: 3 (limit: 3)
+* All archives within limit - no deletion needed
 
-Example: Daily at 02:00 AM
+Current archives in target folder:
+  backup-2026-01-11_14-30-15.7z
+  backup-2026-01-10_12-15-30.7z
+  backup-2026-01-09_18-45-10.7z
 
-**Step 4: Action**
+========================================
+   AUTO BACKUP 7ZIP - FINISHED
+========================================
 
-- Select: **Start a program**
-- Click **Next**
+Press any key to exit in 10 seconds...
+```
 
-**Step 5: Program/Script**
+### 5.3 Checking Results
 
-- Click **Browse**
-- Find file `auto-backup-7zip_en.bat`
-- Select it
-- Click **Next**
-
-**Step 6: Finish**
-
-- Review settings
-- Check: **Open the Properties dialog for this task when I click Finish**
-- Click **Finish**
-
-**Step 7: Additional Settings (optional)**
-
-In properties window:
-
-- Tab **General**:
-  - Enable: **Run with highest privileges** (if admin rights needed)
-
-- Tab **Conditions**:
-  - Disable: **Start the task only if the computer is on AC power** (for laptops)
-
-- Tab **Settings**:
-  - Set: **If the task is already running, then the following rule applies: Do not start a new instance**
-
-- Click **OK**
-
-**Step 8: Testing**
-
-- Find created task in list
-- Right-click → **Run**
-- Verify archive was created
+1. Open TARGET_DIR folder
+2. Find new archive: `backup-YYYY-MM-DD_HH-mm-ss.7z`
+3. Right-click → **7-Zip → Open archive**
+4. Verify all files are present
 
 ---
 
 ## 6. Usage Examples
 
-### Example 1: Daily Document Backup
+### Example 1: Basic Daily Backup
 
-**Task:**  
-Every day at 02:00 AM archive `My Documents` folder.
+**Goal:** Backup Documents folder daily, keep last 7 copies
 
 **Configuration:**
 ```batch
-set "SOURCE_DIR=C:\Users\Sergey\Documents"
+set "SOURCE_DIR=C:\Users\YourName\Documents"
 set "TARGET_DIR=D:\Backups\Documents"
-set "ARCHIVE_NAME=documents"
-set "DELAY_SECONDS=0"
+set "ARCHIVE_NAME=docs_backup"
+set "MAX_ARCHIVES=7"
+set "COMPRESSION_LEVEL=-mx1"
+set "CPU_LOAD=LOW"
+set "ARCHIVE_PASSWORD="
 ```
 
-**Scheduler:**
-- Trigger: Daily at 02:00
-- Action: Run `auto-backup-7zip_en.bat`
-
-**Result:**  
-New archive created every day:
-- `documents-2026-01-04_02-00-00.7z`
-- `documents-2026-01-05_02-00-00.7z`
-- `documents-2026-01-06_02-00-00.7z`
-- ...
+**Result:**
+- Archives: `docs_backup-2026-01-11_09-00-00.7z`, etc.
+- Stored: last 7 archives
+- Fast compression, low CPU load
 
 ---
 
-### Example 2: Weekly Photo Backup
+### Example 2: Secure Financial Documents
 
-**Task:**  
-Every Sunday at 12:00 PM archive `Photos` folder.
+**Goal:** Backup financial docs with password, maximum compression
 
 **Configuration:**
 ```batch
-set "SOURCE_DIR=D:\Photos"
-set "TARGET_DIR=E:\Backups\Photos"
+set "SOURCE_DIR=C:\Finance"
+set "TARGET_DIR=D:\Secure_Backups"
+set "ARCHIVE_NAME=finance"
+set "MAX_ARCHIVES=30"
+set "COMPRESSION_LEVEL=-mx9"
+set "CPU_LOAD=FULL"
+set "ARCHIVE_PASSWORD=MyFinance_Secure_2026"
+```
+
+**Result:**
+- Password-protected archives with AES-256
+- Maximum compression for space saving
+- Monthly rotation (30 copies)
+
+---
+
+### Example 3: Photo Backup (Large Files)
+
+**Goal:** Backup photos, no password, fast
+
+**Configuration:**
+```batch
+set "SOURCE_DIR=C:\Photos"
+set "TARGET_DIR=E:\Photo_Backup"
 set "ARCHIVE_NAME=photos"
-set "DELAY_SECONDS=0"
+set "MAX_ARCHIVES=3"
+set "COMPRESSION_LEVEL=-mx0"
+set "CPU_LOAD=FULL"
+set "ARCHIVE_PASSWORD="
 ```
 
-**Scheduler:**
-- Trigger: Weekly, Sunday, 12:00
-- Action: Run `auto-backup-7zip_en.bat`
-
----
-
-### Example 3: Archive with Cyrillic
-
-**Task:**  
-Archive folder with Cyrillic name.
-
-**Configuration:**
-```batch
-set "SOURCE_DIR=C:\Моя папка\Проекты"
-set "TARGET_DIR=D:\Архивы"
-set "ARCHIVE_NAME=проекты"
-set "DELAY_SECONDS=10"
-```
-
-**Result:**  
-`D:\Архивы\проекты-2026-01-04_14-30-15.7z`
-
----
-
-### Example 4: Archive with Spaces in Paths
-
-**Task:**  
-Archive folder with spaces in name.
-
-**Configuration:**
-```batch
-set "SOURCE_DIR=C:\My Important Files"
-set "TARGET_DIR=D:\My Backups"
-set "ARCHIVE_NAME=important files"
-set "DELAY_SECONDS=10"
-```
-
-**Important:** Quotes in `set "..."` command handle spaces automatically!
+**Result:**
+- Store mode (no compression) — photos already compressed
+- Fast archiving with all CPU threads
+- Keep last 3 copies
 
 ---
 
 ## 7. Troubleshooting
 
-### Problem 1: Archive Not Created
+### Problem 1: "7-Zip not found"
 
-**Symptoms:**  
-Program runs but archive doesn't appear in destination folder.
-
-**Possible causes and solutions:**
-
-1. **Incorrect path to 7-Zip**
-   - Check: Does `C:\Program Files\7-Zip\7z.exe` exist?
-   - Solution: Install 7-Zip or correct the path
-
-2. **No write permissions to TARGET_DIR**
-   - Check folder access rights
-   - Solution: Run script as administrator
-
-3. **Insufficient disk space**
-   - Check free space on destination drive
-   - Solution: Free up space or choose different drive
-
----
-
-### Problem 2: Error "Cannot find path"
-
-**Symptom:**  
-Message: `The system cannot find the path specified`
-
-**Cause:**  
-Specified path (SOURCE_DIR or TARGET_DIR) doesn't exist.
-
-**Solution:**
-1. Verify folders exist
-2. Create missing folders
-3. Check path spelling (no typos)
-
-**Example of incorrect path:**
-```batch
-set "SOURCE_DIR=C:\MyDocumnets"    ❌ Typo: Documnets instead of Documents
+**Error message:**
+```
+* ERROR: 7-Zip executable not found!
+         Check path: "C:\Program Files\7-Zip\7z.exe"
 ```
 
-**Correct:**
-```batch
-set "SOURCE_DIR=C:\MyDocuments"    ✅
+**Solution:**
+1. Check if 7-Zip is installed
+2. Verify path in SEVEN_ZIP_PATH variable
+3. Common paths:
+   - `C:\Program Files\7-Zip\7z.exe`
+   - `C:\Program Files (x86)\7-Zip\7z.exe`
+
+---
+
+### Problem 2: "Source folder not found"
+
+**Error message:**
+```
+* ERROR: Source folder not found!
+         Check path: "C:\test_source"
 ```
 
----
-
-### Problem 3: Window Closes Instantly
-
-**Symptom:**  
-Program window appears and disappears immediately.
-
-**Cause:**  
-Error occurred but DELAY_SECONDS=0 and you didn't have time to read message.
-
-**Solution:**
-1. Open `.bat` file for editing
-2. Change `DELAY_SECONDS` to larger value:
-   ```batch
-   set "DELAY_SECONDS=30"
-   ```
-3. Run again and read error message
+**Solutions:**
+1. Check if folder exists
+2. Verify full path (include drive letter)
+3. Check for typos in path
+4. Ensure no trailing backslash: `C:\Folder` (not `C:\Folder\`)
 
 ---
 
-### Problem 4: Cyrillic Displays Incorrectly
+### Problem 3: Invalid Settings
 
-**Symptom:**  
-Instead of Cyrillic letters — garbled characters.
-
-**Cause:**  
-Console encoding issue.
+**Error messages:**
+```
+* ERROR: MAX_ARCHIVES must be >= 1
+* ERROR: COMPRESSION_LEVEL must be -mx0, -mx1, -mx5, or -mx9
+* ERROR: CPU_LOAD must be LOW, HALF, or FULL
+```
 
 **Solution:**  
-Script already contains `chcp 65001` command for UTF-8. If problem persists:
+Correct the corresponding variable value according to allowed values.
 
-1. Ensure line 20 contains:
+---
+
+### Problem 4: "Source folder empty"
+
+**Error message (v2.0):**
+```
+* ERROR: Source folder has no data for archiving!
+         Folder is empty or access denied: "C:\test_source"
+```
+
+**Solutions:**
+1. Add at least one file to SOURCE_DIR
+2. Check folder access permissions
+3. Verify you can open folder in Explorer
+
+---
+
+### Problem 5: Cyrillic Characters Display as ???
+
+**Problem:**  
+Russian letters display as question marks.
+
+**Solution:**  
+Encoding issue with console.
+
+1. Verify line 20 contains:
    ```batch
    chcp 65001 >nul
    ```
@@ -568,219 +609,159 @@ Script already contains `chcp 65001` command for UTF-8. If problem persists:
 
 ---
 
-### Problem 5: Empty Archive Created
+### Problem 6: 7-Zip Error Codes
 
-**Symptom:**  
-Archive is created but contains 0 files.
+**Error message:**
+```
+* ERROR: 7-Zip returned error code 2
+         Check: disk space, permissions, file access
+```
 
-**Cause:**  
-SOURCE_DIR folder is empty (contains no files).
+**Common 7-Zip error codes:**
+- **1** — Warning (non-fatal)
+- **2** — Fatal error (disk full, access denied)
+- **7** — Command line error
+- **8** — Not enough memory
 
-**Is this normal?**  
-**Yes!** This is expected 7-Zip behavior. If folder is empty, archive is created but empty inside.
-
-**Solution:**  
-Not required. This is not error but 7-Zip feature.
-
-**Details:**  
-See BUG-002 in file `QA_Artifacts/bug_reports/BUG-002-TC-001 BACKUP-EMPTY-SOURCE.md`
+**Solutions:**
+- Code 2: Check disk space, folder permissions
+- Code 7: Check COMPRESSION_LEVEL, CPU_LOAD values
+- Code 8: Close other programs
 
 ---
 
 ## 8. Known Limitations
 
-### Limitation 1: No Path Validation (BUG-001)
+### What was fixed in v2.0:
+
+✅ **Limitation 1: No path validation (BUG-001)** — FIXED  
+Script now validates SOURCE_DIR, TARGET_DIR, SEVEN_ZIP_PATH before execution.
+
+✅ **Limitation 2: No error checking** — FIXED  
+Script now handles 7-Zip return codes and displays informative messages.
+
+✅ **Empty folder creates empty archive (BUG-002)** — FIXED  
+Script checks that SOURCE_DIR contains files before archiving.
+
+✅ **No archive rotation** — FIXED  
+Added MAX_ARCHIVES variable for automatic old copy deletion.
+
+✅ **No password protection** — FIXED  
+Added ARCHIVE_PASSWORD variable for AES-256 encryption.
+
+✅ **No compression settings** — FIXED  
+Added COMPRESSION_LEVEL variable (4 levels).
+
+✅ **No CPU settings** — FIXED  
+Added CPU_LOAD variable (LOW/HALF/FULL).
+
+---
+
+### Remaining limitations v2.0:
+
+#### Limitation 1: No File Logging
 
 **Description:**  
-Script doesn't verify folders and files exist before execution.
-
-**Impact:**  
-If paths are incorrect, 7-Zip will display error.
+Script doesn't save execution results to file.
 
 **Workaround:**  
-Verify paths manually before first run.
+Redirect output to file manually:
+```cmd
+auto-backup-7zip_en.bat > log.txt 2>&1
+```
 
 **Status:**  
-Known Limitation — will be fixed in future versions
+Planned for v3.0
 
 ---
 
-### Limitation 2: No Error Checking
+#### Limitation 2: No Incremental Backup
 
 **Description:**  
-Script doesn't analyze 7-Zip return code and doesn't output custom error messages.
+Each archive is full copy, not incremental/differential.
 
 **Impact:**  
-If error occurred, you'll see standard 7-Zip message (in English).
-
-**Status:**  
-This is v1.0 MVP feature. Will be added in future versions.
-
----
-
-### Limitation 3: No Logging
-
-**Description:**  
-Script doesn't save execution logs to file.
-
-**Impact:**  
-No execution history, can't review what happened month ago.
+Larger archives, more disk space needed.
 
 **Workaround:**  
-Use built-in Windows Task Scheduler capabilities (it keeps logs).
+Use rotation (MAX_ARCHIVES) to limit total space.
 
 **Status:**  
-Will be added in future versions.
+Not planned (architectural limitation)
 
 ---
 
-### Limitation 4: No Archive Rotation
+#### Limitation 3: No Scheduling
 
 **Description:**  
-Script doesn't automatically delete old archives.
-
-**Impact:**  
-Archives accumulate and may fill disk.
+Script doesn't include built-in scheduler.
 
 **Workaround:**  
-Delete old archives manually or use separate script.
+Use Windows Task Scheduler:
+1. Open Task Scheduler
+2. Create Basic Task
+3. Set trigger (e.g., Daily at 2 AM)
+4. Action: Start program → select `.bat` file
+5. Save
 
 **Status:**  
-Will be added in v2.0.
+Not planned (use OS features)
 
 ---
 
-## 9. Frequently Asked Questions
+## 9. FAQ
 
-### Q: Can I archive multiple folders simultaneously?
+**Q: Can I run this on Windows 7?**  
+A: May work but not tested. Windows 10/11 recommended.
 
-**A:** No, in v1.0 only one folder can be specified in SOURCE_DIR.
+**Q: Does it work with network drives?**  
+A: Yes, if network path is available and you have permissions.
 
-**Workaround:**
-- Create multiple script copies with different settings
-- Or create one "main" folder and put all needed folders inside
+**Q: Can I backup to USB drive?**  
+A: Yes, specify USB drive letter in TARGET_DIR (e.g., `E:\Backup`).
 
----
+**Q: What if computer shuts down during archiving?**  
+A: Archive will be incomplete. Next run will create new archive.
 
-### Q: How to set password on archive?
+**Q: Can I change archive format to .zip?**  
+A: No, script uses 7-Zip `.7z` format only.
 
-**A:** Not supported in v1.0. Feature added to Roadmap for v2.0.
+**Q: How to restore files from archive?**  
+A: Right-click archive → 7-Zip → Extract Here (or Extract to folder).
 
----
+**Q: Does password protect archive name?**  
+A: No, archive name is visible. Password protects content and file list.
 
-### Q: Can I change compression level?
-
-**A:** In v1.0 standard 7-Zip compression is used (level 5).  
-Compression configuration feature will be in v2.0.
-
----
-
-### Q: How much space does .7z archive take?
-
-**A:** Depends on file types:
-- Text documents: 10-30% of original size
-- Photos (JPG): 90-95% (already compressed)
-- Videos: 95-100% (already compressed)
-- Programs: 40-60%
-
-**Average:** 50-70% of original size.
-
----
-
-### Q: How to restore files from archive?
-
-**A:** 
-1. Install 7-Zip (if not already installed)
-2. Right-click archive → **7-Zip → Extract to "folder_name\"**
-3. Files will be extracted to new folder
-
----
-
-### Q: Can I run script from USB drive?
-
-**A:** Yes, but 7-Zip must be installed on computer.
-
----
-
-### Q: Does script work on Windows 7?
-
-**A:** Possibly, but not tested. Windows 10/11 recommended.
-
----
-
-### Q: Can I change archive format from .7z to .zip?
-
-**A:** No, current version supports only .7z.  
-.zip format requires different 7-Zip command parameters.
+**Q: Can I use special characters in password?**  
+A: No, only a-z, A-Z, 0-9, underscore allowed (to avoid CMD issues).
 
 ---
 
 ## 10. Support
 
-### 10.1 Documentation
+### Documentation
 
-- **README.md** — project overview
-- **SPECIFICATION.md** — technical specification
-- **CHANGELOG.md** — change history
-- **QA_Artifacts/** — QA technical documentation
+- **README.md** — Quick start guide
+- **SPECIFICATION.md** — Technical specification
+- **USER_GUIDE.md** — This document
+- **CHANGELOG.md** — Version history
+- **QA_Artifacts/** — Test cases and requirements
 
-### 10.2 Report Bug
+### Reporting Issues
 
 If you found a bug:
+1. Check CHANGELOG.md for known issues
+2. Check QA_Artifacts/bug_reports/
+3. Create issue on GitHub with:
+   - Script version
+   - Error message
+   - Steps to reproduce
 
-1. Check [Troubleshooting](#7-troubleshooting) section
-2. Check [Known Limitations](#8-known-limitations)
-3. If problem not described — report it in GitHub Issues
+### License
 
-When reporting include:
-- Windows version
-- 7-Zip version
-- Your settings content (without confidential data)
-- Error text (if any)
-- Steps to reproduce
-
-### 10.3 Suggest Improvement
-
-Your ideas are welcome! Create request in Issues with "enhancement" tag.
+See LICENSE file in repository.
 
 ---
 
-## Appendices
-
-### Appendix A: Complete Configuration Example
-
-```batch
-:: =============  SETTINGS  ==================
-
-set "SOURCE_DIR=C:\Users\Sergey\Documents"
-set "TARGET_DIR=D:\Backups\Daily"
-set "SEVEN_ZIP_PATH=C:\Program Files\7-Zip\7z.exe"
-set "ARCHIVE_NAME=documents"
-set "DELAY_SECONDS=10"
-```
-
-### Appendix B: Archive Name Format
-
-**Template:**  
-`{ARCHIVE_NAME}-YYYY-MM-DD_HH-mm-ss.7z`
-
-**Example:**  
-`backup-2026-01-04_14-30-15.7z`
-
-**Breakdown:**
-- `backup` — base name (from ARCHIVE_NAME)
-- `2026-01-04` — date (year-month-day)
-- `14-30-15` — time (hour-minute-second)
-- `.7z` — extension (7-Zip format)
-
-### Appendix C: Contacts
-
-**Author:** Sergey Gulyaev  
-**Project:** https://github.com/[username]/auto-backup-7zip  
-**License:** MIT License
-
----
-
-**Document Version:** 1.0  
-**Last Updated:** 2026-01-04  
-**Status:** Current for script version v1.0
+**Auto Backup 7zip v2.0**  
+© 2026 Sergey Gulyaev  

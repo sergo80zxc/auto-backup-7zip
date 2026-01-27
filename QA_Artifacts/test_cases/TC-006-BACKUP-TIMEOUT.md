@@ -32,10 +32,11 @@
 4. Run the script
 5. Observe the console window behavior
 
-**Expected Result:**
-- Window closes immediately after end banner is displayed
-- No countdown or pause visible to user
-- Archive is created successfully
+## Expected Result
+
+1. Window closes immediately after end banner is displayed
+2. No countdown or pause visible to user
+3. Archive is created successfully
 
 ---
 
@@ -49,12 +50,13 @@
 6. Observe how long the window remains open
 7. Note when the window closes
 
-**Expected Result:**
-- Window remains open for approximately 5 seconds after end banner
-- No countdown message displayed (output is redirected to `>nul`)
-- Window closes automatically after ~5 seconds (±1 second tolerance)
-- User has time to read the final messages
-- Archive is created successfully
+## Expected Result
+
+1. Window remains open for approximately 5 seconds after end banner
+2. No countdown message displayed (output is redirected to `>nul`)
+3. Window closes automatically after ~5 seconds (±1 second tolerance)
+4. User has time to read the final messages
+5. Archive is created successfully
 
 ---
 
@@ -67,12 +69,13 @@
 5. Start a timer when the end banner appears
 6. Observe window behavior
 
-**Expected Result:**
-- Window remains open for approximately 10 seconds after end banner
-- No countdown displayed
-- Window closes automatically after ~10 seconds (±1 second tolerance)
-- User has comfortable time to review output
-- Archive is created successfully
+## Expected Result
+
+1. Window remains open for approximately 10 seconds after end banner
+2. No countdown displayed
+3. Window closes automatically after ~10 seconds (±1 second tolerance)
+4. User has comfortable time to review output
+5. Archive is created successfully
 
 ---
 
@@ -88,11 +91,12 @@
    - **Method B:** Press Ctrl+C
 7. Verify the archive was created
 
-**Expected Result:**
-- User can close window manually at any time during timeout
-- No error messages when closing manually
-- Archive is created successfully (closing window does not affect completed backup)
-- Process exits cleanly
+## Expected Result
+
+1. User can close window manually at any time during timeout
+2. No error messages when closing manually
+3. Archive is created successfully (closing window does not affect completed backup)
+4. Process exits cleanly
 
 ---
 
@@ -104,10 +108,11 @@
 2. Run the script
 3. Verify window stays open for extended period
 
-**Expected Result:**
-- Window remains open for 5 minutes (impractical but valid)
-- User can close manually if needed
-- No timeout or system errors
+## Expected Result
+
+1. Window remains open for 5 minutes (impractical but valid)
+2. User can close manually if needed
+3. No timeout or system errors
 
 ---
 
@@ -118,12 +123,13 @@
 1. Set `DELAY_SECONDS` to `abc` (text instead of number)
 2. Run the script
 
-**Expected Result (v1.0 behavior):**
-- Script runs successfully until timeout command
-- Timeout command fails with error: `ERROR: Invalid argument/option - 'abc'`
-- Window does not close automatically
-- User must close window manually
-- Archive is still created successfully (timeout is after archiving)
+## Expected Result (v1.0 behavior)
+
+1. Script runs successfully until timeout command
+2. Timeout command fails with error: `ERROR: Invalid argument/option - 'abc'`
+3. Window does not close automatically
+4. User must close window manually
+5. Archive is still created successfully (timeout is after archiving)
 
 **Severity:** Low (user error, documented limitation)
 

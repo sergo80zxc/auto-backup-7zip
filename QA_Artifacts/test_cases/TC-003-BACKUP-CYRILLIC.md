@@ -83,6 +83,8 @@
 
 ## Related Requirements
 
+- REQ-001 BACKUP-BASIC
+- REQ-003 BACKUP-VARIABLES
 - REQ-006 BACKUP-UNICODE
 
 ---

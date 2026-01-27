@@ -113,6 +113,7 @@
 ## Related Requirements
 
 - REQ-002 BACKUP-NAMING
+- REQ-023 TECH-DATETIME-FORMAT
 
 ---
 

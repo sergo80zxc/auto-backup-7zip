@@ -84,6 +84,7 @@ This allows users to review the output and verify that the backup completed succ
 
 ## Related Test Cases
 
+- TC-001 BACKUP-DEFAULT
 - TC-006 BACKUP-TIMEOUT (tests 0, 5, 10 second delays)
 
 ---

@@ -7,9 +7,9 @@ This folder contains screenshots and test files to help users understand and tes
 ## 📂 Contents
 
 ### 📸 screenshots/
-Visual demonstrations of successful backup execution:
-- **bat_run_demo_ru.png** — Screenshot of successful backup (Russian version)
-- **bat_run_demo_en.png** — Screenshot of successful backup (English version)
+Visual demonstrations of successful backup execution (v2.0):
+- **bat_run_demo_ru.png** — Screenshot of successful backup with validation and rotation (Russian version)
+- **bat_run_demo_en.png** — Screenshot of successful backup with validation and rotation (English version)
 - **console_output_ru.txt** — Text copy of console output (Russian version)
 - **console_output_en.txt** — Text copy of console output (English version)
 
@@ -52,11 +52,14 @@ These files can be copied to the SOURCE_DIR folder to test the script's function
 
 ## 📝 Notes
 
-**Screenshots:**
+**Screenshots (v2.0):**
 - Both PNG images and text copies are provided
-- PNG screenshots show actual console window appearance
+- PNG screenshots show actual console window appearance with validation checks
 - Text copies provide searchable, accessible documentation
-- Screenshots demonstrate successful execution with real data
+- Screenshots demonstrate successful execution with real data including:
+  - Settings validation (paths, 7-Zip, CPU load)
+  - Archive creation
+  - Rotation check (showing current archives list)
 
 **Test Files:**
 - These are intentionally simple files
@@ -66,6 +69,6 @@ These files can be copied to the SOURCE_DIR folder to test the script's function
 
 ---
 
-**Version:** 1.0  
+**Version:** 2.0  
 **Last Updated:** 2026-01-17  
 **Purpose:** User education and testing support

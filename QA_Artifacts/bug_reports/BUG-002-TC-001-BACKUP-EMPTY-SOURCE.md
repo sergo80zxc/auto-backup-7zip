@@ -9,8 +9,8 @@
 **Module:** BACKUP  
 **Severity:** Minor  
 **Priority:** Low  
-**Type:** UX Limitation (Team Decision)  
-**Status:** Accepted (Won't Fix in v1.0)
+**Type:** UX Improvement (v1.0: Accepted, v2.0: Fixed)  
+**Status:** ✅ Fixed in v2.0 (2026-01-11)
 
 ---
 
@@ -109,9 +109,9 @@ When SOURCE_DIR is an empty folder (contains no files or subdirectories), the sc
 
 ---
 
-## Resolution
+## Resolution (v1.0)
 
-**Status:** Accepted (Won't Fix in v1.0)  
+**v1.0 Resolution Status:** Accepted (Won't Fix in v1.0)  
 **Type:** UX Limitation (Team Decision)  
 **Resolution Date:** 2026-01-04
 
@@ -136,6 +136,43 @@ In future versions, team may consider adding:
 - Warning message: "Source folder is empty, archive will contain 0 files"
 - Optional flag to skip archiving if source is empty
 - User confirmation prompt for empty sources
+
+---
+
+## Resolution (v2.0)
+
+**v2.0 Resolution Status:** ✅ Fixed in v2.0  
+**Resolution Date:** 2026-01-11
+
+**UX Improvement Decision:**
+While this behavior was accepted as valid in v1.0, the team decided to improve user experience in v2.0 by proactively detecting empty source folders and alerting users before creating meaningless empty archives.
+
+**Implementation in v2.0:**
+
+- **REQ-018-VALIDATION-SOURCE-NOT-EMPTY** — New validation requirement
+  - Uses `dir /b "%SOURCE_DIR%\*"` to check for content
+  - If folder is empty (errorlevel 1), displays clear error:
+    ```
+    * ERROR: Source folder has no data for archiving!
+              Folder is empty: "C:\test_source"
+    ```
+  - Script exits with error code 1
+  - User immediately knows the problem and can take action
+
+**Benefits of v2.0 Fix:**
+1. **Prevents Confusion:** Users don't wonder why archive is tiny (200 bytes)
+2. **Saves Time:** No need to create, then check, then delete empty archive
+3. **Clear Feedback:** Explicit message explains exactly what's wrong
+4. **Better UX:** Proactive error prevention vs. reactive troubleshooting
+
+**Technical Note:**
+This fix validates folder content AFTER verifying folder exists (REQ-017), so the validation sequence is:
+1. SOURCE_DIR exists? (REQ-017)
+2. SOURCE_DIR is not empty? (REQ-018) ← This fix
+3. Proceed to archiving
+
+**Result:**
+Empty source folders are now detected and reported as errors, preventing creation of empty archives. Users receive immediate, actionable feedback.
 
 ---
 
@@ -252,10 +289,12 @@ This is professional QA process in action.
 
 ---
 
-**Version:** 1.0  
+**Version:** 2.0  
 **Reported:** 2026-01-04 (AM)  
 **Analyzed:** 2026-01-04 (PM)  
-**Closed:** 2026-01-04 (PM)  
+**Closed as "Not a Bug":** 2026-01-04 (PM)  
+**Reopened for UX Improvement:** 2026-01-11  
+**Fixed in v2.0:** 2026-01-11  
 **Reporter:** Sergey Gulyaev  
 **Assigned To:** Sergey Gulyaev  
 **Verified By:** Sergey Gulyaev

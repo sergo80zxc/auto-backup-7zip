@@ -6,6 +6,99 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [2.0.0] - 2026-01-11
+
+### Added
+- **Archive rotation (REQ-007)** — automatic deletion of old archives when MAX_ARCHIVES limit exceeded
+  - New variable `MAX_ARCHIVES` (default: 3)
+  - Automatic deletion of oldest archive when creating new one
+  - Console messages about deletion
+  - Display list of current archives after rotation
+  
+- **Compression level setting (REQ-008)** — `COMPRESSION_LEVEL` variable
+  - `-mx0` — Store mode — maximum speed
+  - `-mx1` — Fast compression — **default**, recommended
+  - `-mx5` — Normal compression — balance size/speed
+  - `-mx9` — Ultra compression — minimum size, slow
+  
+- **CPU load control (REQ-009)** — `CPU_LOAD` variable
+  - `LOW` — 2 threads — **default**, background mode
+  - `HALF` — 4 threads — moderate load
+  - `FULL` — all threads — maximum speed
+  
+- **Password protection (REQ-010)** — `ARCHIVE_PASSWORD` variable
+  - Optional AES-256 encryption
+  - Header encryption (file list hidden)
+  - Supported characters: a-z, A-Z, 0-9, underscore
+  - Empty password = no encryption (default)
+  
+- **Settings validation (REQ-011..REQ-016):**
+  - `DELAY_SECONDS` — numeric format check (first validation)
+  - `MAX_ARCHIVES` — numeric format and range check (>= 1)
+  - `ARCHIVE_PASSWORD` — allowed characters check
+  - `COMPRESSION_LEVEL` — whitelist check (-mx0, -mx1, -mx5, -mx9)
+  - `CPU_LOAD` — whitelist check (LOW, HALF, FULL)
+  - All validations are case-insensitive
+  
+- **Path validation (REQ-017..REQ-022):**
+  - Check SOURCE_DIR exists (uses \\NUL technique)
+  - Check SOURCE_DIR not empty
+  - Check SEVEN_ZIP_PATH exists (7z.exe file)
+  - Check TARGET_DIR is folder (not file)
+  - Auto-create TARGET_DIR if missing (including nested levels)
+  - Informative error handling for folder creation (drive, permissions, network)
+  
+- **Technical improvements:**
+  - PowerShell Get-Date for locale-independent date/time formatting (REQ-023)
+  - 7-Zip return code handling with informative error messages (REQ-024)
+  - Display list of last archives after rotation (REQ-025)
+  - Script exit code: 0 on success, 1 on error
+
+- **Documentation:**
+  - Updated Requirements: added REQ-007..REQ-025 (19 new requirements)
+  - Updated Test Cases: added TC-007..TC-055 (49 new test cases)
+  - New Checklists: CL-003 (Smoke v2.0), CL-004 (Regression v2.0)
+  - Updated SPECIFICATION, USER_GUIDE, CHANGELOG for v2.0
+  - Updated TEST-PLAN and TRACEABILITY-MATRIX
+
+### Fixed
+- **BUG-001** — *Path validation*
+  - **Status:** ✅ Fixed in v2.0
+  - Added SOURCE_DIR validation (REQ-017)
+  - Added SEVEN_ZIP_PATH validation (REQ-019)
+  - Added TARGET_DIR validation (REQ-020)
+  - Script now exits with code 1 on invalid paths
+  
+- **BUG-002** — *Empty source folder*
+  - **Status:** ✅ Fixed in v2.0
+  - Added SOURCE_DIR content validation (REQ-018)
+  - Works for files and subfolders
+  - Informative message: "Folder is empty or access denied"
+
+### Changed
+- Date/time format now created via PowerShell (instead of %date%/%time%)
+- Improved console messages (added validation section)
+- Exit code now 1 on errors (instead of always 0)
+- Updated all documentation examples for v2.0
+
+### Removed Limitations (from v1.0)
+- ✅ No path existence validation → Added
+- ✅ No 7-Zip return code handling → Added
+- ✅ Script exit code always 0 → Fixed
+- ✅ No input data validation → Added
+- ✅ No archive rotation → Added
+- ✅ No password protection → Added
+- ✅ No compression level setting → Added
+- ✅ No CPU usage setting → Added
+
+### Remaining Limitations
+- No file logging (postponed to v3.0)
+- No incremental/differential copying
+- No GUI interface
+- No scheduler (use Windows Task Scheduler)
+
+---
+
 
 ## [1.0.0] - 2026-01-04
 

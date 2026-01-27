@@ -10,7 +10,7 @@
 **Module:** BACKUP  
 **Severity:** Medium  
 **Priority:** Low  
-**Status:** Deferred (Known Limitation)
+**Status:** ✅ Fixed in v2.0 (2026-01-11)
 
 ---
 
@@ -114,38 +114,38 @@ The script does not validate the existence of SOURCE_DIR and TARGET_DIR paths be
 
 ---
 
-## Resolution Plan
+## Resolution
 
-**Status:** Deferred (Known Limitation)
+**Resolution Status:** ✅ Fixed in v2.0  
+**Resolution Date:** 2026-01-11
 
-**Rationale:**
-- v1.0 is MVP (Happy Path only)
-- Error handling and validation are out of scope for this iteration
-- May be considered for future iterations if needed
+**Implementation in v2.0:**
 
-**Possible Future Implementation:**
-```batch
-:: Check if source exists
-IF NOT EXIST "%SOURCE_DIR%" (
-    echo Error: Source folder does not exist: %SOURCE_DIR%
-    pause
-    exit /b 1
-)
+All path validations that were deferred in v1.0 have been implemented in v2.0. The following requirements address this limitation:
 
-:: Check if destination exists
-IF NOT EXIST "%TARGET_DIR%" (
-    echo Error: Destination folder does not exist: %TARGET_DIR%
-    pause
-    exit /b 1
-)
+**SOURCE_DIR Validation:**
+- **REQ-017-VALIDATION-SOURCE-EXISTS** — Validates that SOURCE_DIR exists and is a directory (not a file)
+- **REQ-018-VALIDATION-SOURCE-NOT-EMPTY** — Validates that SOURCE_DIR contains at least one file or subfolder
 
-:: Check if 7-Zip exists
-IF NOT EXIST "%SEVEN_ZIP_PATH%" (
-    echo Error: 7-Zip not found at: %SEVEN_ZIP_PATH%
-    pause
-    exit /b 1
-)
-```
+**TARGET_DIR Validation:**
+- **REQ-020-VALIDATION-TARGET-IS-DIR** — Validates that TARGET_DIR (if exists) is a directory
+- **REQ-021-VALIDATION-TARGET-AUTO-CREATE** — Auto-creates TARGET_DIR if it doesn't exist
+- **REQ-022-VALIDATION-TARGET-ERROR-HANDLING** — Handles creation errors with informative messages
+
+**7-Zip Path Validation:**
+- **REQ-019-VALIDATION-7ZIP-EXISTS** — Validates that SEVEN_ZIP_PATH points to existing 7z.exe file
+
+**User Experience Improvements:**
+- Clear, specific error messages for each validation failure
+- Path displayed in error message for easy troubleshooting
+- Script exits immediately with error code 1 on validation failure
+- No more cryptic 7-Zip errors for misconfigured paths
+
+**Code Implementation:**
+All validations use the `\NUL` technique and proper error handling as suggested in the original resolution plan. The implementation matches the pseudo-code provided in v1.0 documentation.
+
+**Result:**
+Users now receive immediate, clear feedback if any path is misconfigured, before 7-Zip is even called. This eliminates confusion and significantly improves troubleshooting experience.
 
 ---
 
@@ -158,8 +158,15 @@ IF NOT EXIST "%SEVEN_ZIP_PATH%" (
 
 ## Related Test Cases
 
-- All test cases (TC-001 through TC-006) include preconditions that paths must exist
+**v1.0 Tests (preconditions require valid paths):**
+- TC-001 through TC-006 include preconditions that paths must exist
 - This is documented behavior, not a bug in v1.0
+
+**v2.0 Verification Tests (confirm fix):**
+- TC-032 VALIDATION-SOURCE-MISSING — Verifies missing SOURCE_DIR detection
+- TC-033 VALIDATION-SOURCE-IS-FILE — Verifies SOURCE_DIR must be folder
+- TC-037 VALIDATION-7ZIP-MISSING — Verifies missing 7z.exe detection
+- TC-038 VALIDATION-7ZIP-WRONG-PATH — Verifies invalid 7z.exe path detection
 
 ---
 
@@ -195,8 +202,9 @@ Users are informed that v1.0 requires correct configuration and does not include
 
 ---
 
-**Version:** 1.0  
+**Version:** 2.0  
 **Created:** 2026-01-04  
 **Author:** Sergey Gulyaev  
 **Reviewed:** 2026-01-04  
-**Deferred:** Known Limitation (out of scope for MVP)
+**Fixed:** 2026-01-11 (v2.0)  
+**Resolution:** Complete path validation implemented
