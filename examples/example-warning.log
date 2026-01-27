@@ -1,0 +1,136 @@
+======================================================
+auto-backup-7zip v3.0 - LOG
+Timestamp: 2026-01-18 11:45:22
+------------------------------------------------------
+SOURCE_DIR: "C:\work_data"
+TARGET_DIR: "D:\backups"
+SEVEN_ZIP_PATH: "C:\Program Files\7-Zip\7z.exe"
+ARCHIVE_NAME: "work-backup"
+ARCHIVE_FILE: "work-backup-2026-01-18_11-45-22.7z"
+LOG_FILE: "work-backup-2026-01-18_11-45-22.7z.log"
+------------------------------------------------------
+MAX_ARCHIVES: 5
+COMPRESSION_LEVEL: -mx1
+CPU_LOAD: LOW  (mmt=2)
+ARCHIVE_PASSWORD: [EMPTY]
+MIN_FREE_MB: 200
+======================================================
+
+[STEP] Settings validation started
+[INFO] DELAY_SECONDS validation: OK (10)
+[INFO] MAX_ARCHIVES validation: OK (5)
+[INFO] ARCHIVE_PASSWORD validation: OK (empty - no encryption)
+[INFO] COMPRESSION_LEVEL validation: OK (-mx1)
+[INFO] CPU_LOAD validation: OK (LOW - 2 threads)
+[STEP] Settings validation finished: SUCCESS
+
+[STEP] Path validation started
+[INFO] Checking SOURCE_DIR: "C:\work_data"
+[INFO] SOURCE_DIR exists: OK
+[INFO] SOURCE_DIR has content: OK
+[INFO] Checking 7-Zip path: "C:\Program Files\7-Zip\7z.exe"
+[INFO] 7-Zip found: OK
+[INFO] Checking TARGET_DIR: "D:\backups"
+[INFO] TARGET_DIR is directory: OK
+[STEP] Path validation finished: SUCCESS
+
+[STEP] Disk free space check started
+[INFO] Target drive: D
+[INFO] Disk free bytes: 215345678900
+[INFO] Disk free MB: 205356
+[INFO] Minimum required MB: 200
+[INFO] Disk space OK
+[STEP] Disk free space check finished: SUCCESS
+
+[STEP] Archive creation started
+[INFO] Archive file: "D:\backups\work-backup-2026-01-18_11-45-22.7z"
+[INFO] Log file: "D:\backups\work-backup-2026-01-18_11-45-22.7z.log"
+[INFO] 7z command options: a -t7z -mx1 -mmt=2 -- "D:\backups\work-backup-2026-01-18_11-45-22.7z" "C:\work_data"
+[INFO] Output below (7-Zip):
+
+7-Zip 23.01 (x64) : Copyright (c) 1999-2023 Igor Pavlov : 2023-06-20
+ 64-bit locale=en_US.UTF-8 Threads:2
+
+Scanning the drive:
+
+WARNING:
+C:\work_data\report.docx
+System ERROR:
+The process cannot access the file because it is being used by another process.
+
+WARNING:
+C:\work_data\database.xlsx
+System ERROR:
+The process cannot access the file because it is being used by another process.
+
+8 files, 4512345 bytes (4406 KiB)
+
+Creating archive: D:\backups\work-backup-2026-01-18_11-45-22.7z
+
+Items to compress: 8
+
+Files read from disk: 6
+Archive size: 3456123 bytes (3375 KiB)
+
+[INFO] 7-Zip exit code: 1
+[WARNING] Archive created with warnings. ExitCode=1 (some files may be locked)
+[WARNING] Files that were not archived:
+[WARNING] - C:\work_data\report.docx (locked by another process)
+[WARNING] - C:\work_data\database.xlsx (locked by another process)
+[STEP] Archive creation finished: WARNING (partial archive created)
+
+[INFO] Archive size: 3456123 bytes
+
+[STEP] Archive integrity test started (7z t)
+[INFO] Testing archive: "D:\backups\work-backup-2026-01-18_11-45-22.7z"
+[INFO] 7z test output below:
+
+7-Zip 23.01 (x64) : Copyright (c) 1999-2023 Igor Pavlov : 2023-06-20
+ 64-bit locale=en_US.UTF-8 Threads:2
+
+Testing archive: D:\backups\work-backup-2026-01-18_11-45-22.7z
+
+Path = D:\backups\work-backup-2026-01-18_11-45-22.7z
+Type = 7z
+Physical Size = 3456123
+Headers Size = 189
+Method = LZMA2:16m
+Solid = -
+Blocks = 1
+
+Everything is Ok
+
+Files: 6
+Size: 3878912
+Compressed: 3456123
+
+[INFO] 7z test exit code: 0
+[STEP] Archive integrity test finished: SUCCESS
+[INFO] Note: Archive is valid but may not contain all source files (see warnings above)
+
+[STEP] Archive rotation started
+[INFO] Current archive count: 5
+[INFO] MAX_ARCHIVES setting: 5
+[INFO] Archives to delete: 0
+[INFO] Rotation: no action needed
+[STEP] Archive rotation finished: SUCCESS
+
+[INFO] Current archives (last 5):
+[INFO]   1) work-backup-2026-01-18_11-45-22.7z
+[INFO]   2) work-backup-2026-01-17_10-30-15.7z
+[INFO]   3) work-backup-2026-01-16_09-20-45.7z
+[INFO]   4) work-backup-2026-01-15_08-15-30.7z
+[INFO]   5) work-backup-2026-01-14_07-10-00.7z
+
+======================================================
+ARCHIVING PROGRAM COMPLETED WITH WARNINGS
+Some files were not archived (see warnings above)
+Execution time: ~5.2 seconds
+======================================================
+
+IMPORTANT NOTES:
+- Archive created successfully but does not contain all files
+- 2 files were locked by other applications during archiving
+- Locked files: report.docx, database.xlsx
+- Close applications and run backup again to include all files
+- Or accept partial backup if locked files are not critical

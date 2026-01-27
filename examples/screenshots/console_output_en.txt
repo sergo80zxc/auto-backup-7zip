@@ -1,0 +1,42 @@
+Backup — auto-backup-7zip v3.0
+
+ ***********************************
+     STARTING ARCHIVING PROGRAM
+ ***********************************
+
+-- SETTINGS VALIDATION --
+------------------------------------------------------
+* Source folder: "C:\test_source"
+* 7-Zip found: "C:\Program Files\7-Zip\7z.exe"
+* Destination folder: "D:\test_backup"
+* CPU load: LOW (2 threads)
+
+-- Checking free space on destination drive...
+   Destination folder: "D:\test_backup"
+   Minimum required in settings: 200 MB
+   Currently free: 204041 MB
+-- OK enough free space.
+
+-- Creating archive: "backup-2026-01-18_04-15-07.7z"
+   Log file: "D:\test_backup\backup-2026-01-18_04-15-07.7z.log"
+-- Archiving in progress, please wait...
+-- Archive created successfully.
+
+-- Archive integrity check (7z test)...
+   Check passed — archive is intact.
+-- Archive size: 224677958 bytes
+
+-- Checking archive count (rotation)...
+   Deleting old archive: backup-2026-01-18_03-27-14.7z
+   Deleting corresponding log: backup-2026-01-18_03-27-14.7z.log
+
+-- Current archives (latest 5):
+1> backup-2026-01-18_04-15-07.7z
+2> backup-2026-01-18_04-14-43.7z
+3> backup-2026-01-18_04-13-05.7z
+4> backup-2026-01-18_03-33-55.7z
+5> backup-2026-01-18_03-28-28.7z
+
+ ***********************************
+   ARCHIVING PROGRAM COMPLETED
+ ***********************************
