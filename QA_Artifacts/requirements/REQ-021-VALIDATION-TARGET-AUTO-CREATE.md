@@ -27,7 +27,7 @@ This works in the "else" branch of REQ-020 - if TARGET_DIR doesn't exist, we cre
 3. If creation succeeds, script continues normally
 4. If creation fails, error is handled by REQ-022
 5. Created folder has default Windows permissions (inherited from parent)
-6. Auto-creation works for single-level and nested paths
+6. Auto-creation works for nested local paths (e.g., `D:\backups\2026\january`). UNC paths (`\\server\share`) are not guaranteed and may fail (handled by REQ-022)
 7. No user intervention required
 
 ---

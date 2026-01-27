@@ -1,7 +1,7 @@
-# Technical Specification — auto-backup-7zip v2.0
+# Technical Specification — auto-backup-7zip v3.0.0
 
-**Version:** 2.0  
-**Date:** 2026-01-11  
+**Version:** 3.0.0  
+**Date:** 2026-01-18  
 **Author:** Sergey Gulyaev
 
 ---
@@ -70,8 +70,17 @@
 | REQ-024 | Handle 7-Zip errors             | High       | Capture errorlevel from 7-Zip, informative error messages, exit code 1 on failure. |
 | REQ-025 | Display archive list            | Low        | Show list of last MAX_ARCHIVES archives after rotation. |
 
+
+### 3.6. Logging and Checks (v3.0)
+| ID    | Requirement                     | Priority   | Description |
+|---------|----------------------------------|------------|-----------|
+| REQ-026 | File logging                    | High       | Complete operation log saved to .log file next to archive. Structured tags [INFO], [STEP], [WARNING], [ERROR]. |
+| REQ-027 | Archive integrity check         | Critical   | Automatic archive verification via `7z test` after creation. Handling exit codes 0, 1, 2+. |
+| REQ-028 | Disk space check                | High       | Preventive free space check before archiving (MIN_FREE_MB). Only for local drives C:, D:, E:. |
+| REQ-029 | Log file rotation               | Medium     | Automatic log deletion synchronized with old archives. |
+| REQ-030 | Warning handling                | High       | Exit code 1 (WARNING) handled separately from ERROR. Continue operation with locked files. Using goto instead of else if. |
 ## 4. Technical Requirements and Launch Conditions (Pre-conditions)
-For correct operation of v2.0, the following conditions must be met:
+For correct operation of v3.0, the following conditions must be met:
 - OS and Software: Windows 10 or Windows 11 (64-bit), installed 7-Zip archiver (64-bit), and PowerShell availability.
 - Configuration: In the "SETTINGS" section, correct full paths to 7z.exe, source folder, and destination folder must be specified.
 - Encoding: Script file must be saved in UTF-8 encoding without BOM for correct operation of chcp 65001 command.
@@ -86,7 +95,7 @@ For correct operation of v2.0, the following conditions must be met:
 - **Reliability:** Archive is created when technical requirements and launch conditions are met. Error handling prevents silent failures.
 - **Performance:** Configurable via CPU_LOAD and COMPRESSION_LEVEL settings.  
 
-## 6. Limitations v2.0
+## 6. Limitations v3.0
 
 Version 2.0 eliminates most v1.0 limitations, but some architectural decisions remain.
 
@@ -102,7 +111,8 @@ Version 2.0 eliminates most v1.0 limitations, but some architectural decisions r
 - ✅ Added CPU load setting (REQ-009)
 
 **Remaining Functional Limitations:**
-- No logging to file (postponed to v3.0).
+- No network drive space checking (MIN_FREE_MB only for local C:, D:, E: drives).
+- MIN_FREE_MB checks only for specified amount of free space, but does NOT account for actual SOURCE_DIR size. Users must set MIN_FREE_MB large enough for their data (recommended: SOURCE_DIR size + 200 MB buffer).
 - No incremental or differential copying.
 - No cloud synchronization.
 - No GUI interface.
@@ -113,11 +123,47 @@ Version 2.0 eliminates most v1.0 limitations, but some architectural decisions r
 - Rotation manages ALL archives matching `%ARCHIVE_NAME%-*.7z` pattern in TARGET_DIR. Ensure no "external" archives with same prefix exist in folder.
 - Password is limited to a-z, A-Z, 0-9, underscore characters to avoid encoding and CMD special character issues.
 
+### 6.1. Files Opened by Other Applications
+
+**Description:**  
+The 7-Zip archiver may skip files that are open by other applications or locked by the operating system at the moment of archiving.
+
+**Behavior:**
+- Archive will be created successfully (7-Zip return code = 0)
+- Skipped files will not be included in the archive
+- Information about skipped files is written to the archiving log file (v3.0+)
+- Console does not display warnings about individual files
+
+**Causes of File Locking:**
+- File is open for editing (MS Word, Excel, text editors)
+- File is used by another process (databases, application log files)
+- File is locked by operating system (system files, page files)
+- Insufficient access rights to the file
+
+**Recommendations:**
+- **Before starting archiving:** close all applications working with files from SOURCE_DIR
+- **After archiving (v3.0+):** check log file for warnings about skipped files
+- **For mission-critical data:** use OS-level exclusive access mode or specialized backup solutions
+
+**Example Log Entry (v3.0+):**
+```
+WARNING: Cannot open file: C:\data\document.docx
+System ERROR: The process cannot access the file because it is being used by another process.
+```
+
+**Workaround:**
+1. Close all applications that may use files from SOURCE_DIR
+2. Run archiving again
+3. Check log file for absence of warnings
+
+**Note:**  
+This is standard behavior of all file archivers and backup systems (7-Zip, WinRAR, tar, Veeam Backup, Acronis True Image). Full backup of open files requires specialized technologies (e.g., Volume Shadow Copy Service in Windows).
+
 **Project Development:**  
-Version v3.0 (planned) will add logging and extended validation.  
+Version v3.0 (2026-01-18) added file logging, archive integrity checks, disk space validation, log rotation, and improved warning handling. ✅ Released  
 Priorities and timelines are determined iteratively based on user feedback.
 
-## 7. Acceptance Criteria v2.0
+## 7. Acceptance Criteria v3.0
 
 **Basic Functionality:**
 - Archive is created in destination folder (`TARGET_DIR`).  
@@ -145,13 +191,13 @@ Priorities and timelines are determined iteratively based on user feedback.
 ## 8. Use Cases
 
 - **UC-01: Basic backup with default settings**
-  1. User configures SOURCE_DIR, TARGET_DIR variables.
-  2. Runs auto-backup-7zip_en.bat file.
-  3. Script passes all validations (displayed in console).
-  4. Archive is created with compression level -mx1 (fast) and LOW CPU load.
-  5. If more than MAX_ARCHIVES=3 archives exist, oldest is deleted.
-  6. Current archive list is displayed.
-  7. After pause, window closes with exit code 0.
+  - User configures SOURCE_DIR, TARGET_DIR variables.
+  - Runs auto-backup-7zip_en.bat file.
+  - Script passes all validations (displayed in console).
+  - Archive is created with compression level -mx1 (fast) and LOW CPU load.
+  - If more than MAX_ARCHIVES=3 archives exist, oldest is deleted.
+  - Current archive list is displayed.
+  - After pause, window closes with exit code 0.
 
 - **UC-02: Validation error**
   - User sets MAX_ARCHIVES=0 (invalid value).
@@ -170,11 +216,11 @@ Priorities and timelines are determined iteratively based on user feedback.
   - Archive is NOT created.
 
 - **UC-04: Backup with password and maximum compression**
-  1. User sets ARCHIVE_PASSWORD=MySecure_2026, COMPRESSION_LEVEL=-mx9, CPU_LOAD=FULL.
-  2. All validations successful.
-  3. Script creates archive with maximum compression, using all CPU threads.
-  4. Archive is password-protected, files and headers are encrypted.
-  5. Successful completion with exit code 0.
+  - User sets ARCHIVE_PASSWORD=MySecure_2026, COMPRESSION_LEVEL=-mx9, CPU_LOAD=FULL.
+  - All validations successful.
+  - Script creates archive with maximum compression, using all CPU threads.
+  - Archive is password-protected, files and headers are encrypted.
+  - Successful completion with exit code 0.
 
 - **UC-05: 7-Zip error (insufficient space)**
   - User attempts to create archive on nearly full disk.
@@ -185,10 +231,18 @@ Priorities and timelines are determined iteratively based on user feedback.
   - Message displayed: "ERROR: 7-Zip returned error code 2. Check: disk space...".
   - Script exits with exit code 1.
 
+
+- **UC-06: Balanced backup with medium compression and CPU load**
+  - User sets COMPRESSION_LEVEL=-mx5, CPU_LOAD=HALF.
+  - All validations successful.
+  - Script creates archive with balanced compression and 50% CPU usage.
+  - Optimal balance between speed and compression ratio.
+  - Successful completion with exit code 0.
+
 ## 9. Development Plan
 
 **v1.0 (2026-01-04):** MVP — basic archiving functionality. ✅ Released  
 **v2.0 (2026-01-11):** Added rotation, validation, password protection, compression and CPU settings. ✅ Released  
-**v3.0 (planned):** File logging, extended validation, improved error handling.
+**v3.0 (2026-01-18):** File logging, archive integrity check, disk space check, log rotation, warning handling. ✅ Released
 
 Priorities and timelines are determined iteratively based on user feedback and test results.

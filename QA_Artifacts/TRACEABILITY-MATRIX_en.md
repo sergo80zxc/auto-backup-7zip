@@ -1,4 +1,4 @@
-# TRACEABILITY MATRIX — v2.0
+# TRACEABILITY MATRIX — v3.0
 
 ---
 
@@ -12,7 +12,7 @@ This document provides complete traceability between:
 
 ---
 
-## Matrix Overview v2.0
+## Matrix Overview v3.0
 
 ### Base Requirements (v1.0)
 
@@ -64,21 +64,33 @@ This document provides complete traceability between:
 | REQ-024 | High | TC-049, TC-050, TC-051, TC-052 | - | ✅ Verified |
 | REQ-025 | Low | TC-053, TC-054, TC-055 | - | ✅ Verified |
 
+### New Requirements (v3.0)
+
+| Requirement | Priority | Test Cases | Bugs | Status |
+|------------|-----------|------------|------|--------|
+| REQ-026 | High | TC-056, TC-057, TC-058, TC-059 | - | ✅ Verified |
+| REQ-027 | High | TC-060, TC-061, TC-062, TC-063 | - | ✅ Verified |
+| REQ-028 | High | TC-064, TC-065, TC-066, TC-067 | - | ✅ Verified |
+| REQ-029 | Medium | TC-068, TC-069, TC-070, TC-071 | - | ✅ Verified |
+| REQ-030 | High | TC-072, TC-073, TC-074, TC-075 | - | ✅ Verified |
+
 ---
 
 ## Summary Statistics
 
 **Requirements:**
-- Total requirements: 25
+- Total requirements: 30
 - Base (v1.0): 6
-- New (v2.0): 19
-- Test coverage: 25/25 (100%)
+- Added in v2.0: 19
+- Added in v3.0: 5
+- Test coverage: 30/30 (100%)
 
 **Test Cases:**
-- Total test cases: 55
+- Total test cases: 75
 - Base (v1.0): 6
-- New (v2.0): 49
-- Average coverage: 2.2 TC per requirement
+- Added in v2.0: 49
+- Added in v3.0: 20
+- Average coverage: 2.5 TC per requirement
 
 **Bugs:**
 - Total bugs: 2
@@ -88,16 +100,22 @@ This document provides complete traceability between:
 
 **Coverage by Category:**
 - Functional: 13 TC (REQ-001..010)
-- Settings validation: 12 TC (REQ-011..016)
-- Path validation: 15 TC (REQ-017..022)
-- Technical: 9 TC (REQ-023..025)
+- Settings Validation: 12 TC (REQ-011..016)
+- Path Validation: 15 TC (REQ-017..022)
+- Technical v2.0: 9 TC (REQ-023..025)
+- Logging v3.0: 4 TC (REQ-026)
+- Integrity Check v3.0: 4 TC (REQ-027)
+- Disk Space Check v3.0: 4 TC (REQ-028)
+- Log Rotation v3.0: 4 TC (REQ-029)
+- Warning Handling v3.0: 4 TC (REQ-030)
 - Base v1.0: 6 TC
 
 **Quality Status:**
 - ✅ All requirements tested
 - ✅ All bugs fixed
 - ✅ 100% test coverage
-- ✅ Ready for v2.0 release
+- ✅ Ready for v3.0 release
+
 
 ---
 
@@ -251,7 +269,7 @@ This document provides complete traceability between:
 
 ---
 
-### Technical Improvements (v2.0)
+### Technical Improvements (v3.0)
 
 #### REQ-023: PowerShell for date/time
 - **Test Cases:**
@@ -303,9 +321,11 @@ This document provides complete traceability between:
 | Priority | Requirements | Test Cases | Avg TC/REQ |
 |----------|-------------|------------|------------|
 | Critical | 2 | 4 | 2.0 |
-| High | 14 | 34 | 2.4 |
-| Medium | 8 | 16 | 2.0 |
+| High | 18 | 54 | 3.0 |
+| Medium | 9 | 17 | 1.9 |
 | Low | 1 | 3 | 3.0 |
+
+**Note:** Some test cases cover requirements of different priorities, so the sum may not equal total unique test cases (75).
 
 ### By Category
 
@@ -315,24 +335,25 @@ This document provides complete traceability between:
 | Functional (v2.0) | 4 | 13 | 100% |
 | Settings validation | 6 | 12 | 100% |
 | Path validation | 6 | 15 | 100% |
-| Technical | 3 | 9 | 100% |
+| Technical (v2.0) | 3 | 9 | 100% |
+| Logging and control (v3.0) | 5 | 20 | 100% |
 
 ### Test Types
 
 | Test Type | TC Count | Percentage |
 |-----------|----------|------------|
-| Positive | 38 | 69% |
-| Negative | 17 | 31% |
+| Positive | 55 | 73% |
+| Negative | 20 | 27% |
 
 ---
 
 ## Conclusions
 
 **Coverage Quality:**
-- ✅ All 25 requirements covered by tests
-- ✅ Average coverage 2.2 TC per requirement
+- ✅ All 30 requirements covered by tests
+- ✅ Average coverage 2.5 TC per requirement
 - ✅ Critical requirements have multiple coverage
-- ✅ Balance of positive (69%) and negative (31%) tests
+- ✅ Balance of positive (73%) and negative (27%) tests
 
 **Fixed Issues:**
 - ✅ BUG-001 (path validation) — completely fixed
@@ -344,10 +365,13 @@ This document provides complete traceability between:
 - ✅ All test cases documented
 - ✅ Complete traceability REQ ↔ TC ↔ BUG
 
-**Recommendation:** Version v2.0 is ready for release.
+**Recommendation:** Version v3.0 is ready for release.
+- ✅ All test cases documented
+- ✅ Complete traceability REQ ↔ TC ↔ BUG
+
 
 ---
 
-**Matrix Creation Date:** 2026-01-11  
-**Product Version:** v2.0  
+**Matrix Creation Date:** 2026-01-18  
+**Product Version:** v3.0  
 **Status:** Approved

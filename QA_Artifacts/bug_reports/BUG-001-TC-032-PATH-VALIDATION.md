@@ -1,4 +1,4 @@
-# BUG-001-LIMITATION PATH-VALIDATION
+# BUG-001-TC-032 PATH-VALIDATION
 
 ---
 
@@ -45,8 +45,7 @@ The script does not validate the existence of SOURCE_DIR and TARGET_DIR paths be
 1. Script checks if SOURCE_DIR exists before running 7-Zip
 2. If SOURCE_DIR does not exist:
    - Display error message: "Error: Source folder does not exist: C:\NonExistentFolder"
-   - Script exits with non-zero exit code
-   - Window remains open (no timeout) so user can see the error
+   - Script exits with non-zero exit code and shows error with configured delay
 3. If TARGET_DIR does not exist:
    - Display error message: "Error: Destination folder does not exist: D:\test_backup"
    - Optionally: offer to create the folder

@@ -1,29 +1,28 @@
-# Auto Backup 7zip
+# auto-backup-7zip
 
-**README Version:** 2.0  
-**Date:** 2026-01-11  
-**Status:** ✅ **[Released v2.0]**
+**README Version:** 3.0.0  
+**Date:** 2026-01-18  
+**Status:** ✅ **[Released v3.0]**
 
 ---
 
 ## 🎯 Description
 
-**Auto Backup 7zip** is an automated solution for backing up files and folders using the 7-Zip archiver. The project was created using professional development methodology and a complete QA testing cycle.
+**auto-backup-7zip** is an automated solution for backing up files and folders using the 7-Zip archiver. The project was created using professional development methodology and a complete QA testing cycle.
 
-The utility creates archives in `.7z` format with automatic addition of date and time to the filename, providing convenient backup management. **Version 2.0** adds archive rotation, settings validation, password protection, and flexible compression parameters.
+The utility creates archives in `.7z` format with automatic addition of date and time to the filename, providing convenient backup management. **Version 3.0.0** adds file logging, archive integrity checking, disk space verification, and improved warning handling.
 
 ---
 
 ## 📦 Current Version
 
-**v2.0.0** — Full-featured release  
-**Release date:** 2026-01-11  
+**v3.0.0** — Production Release with logging and verification  
+**Release date:** 2026-01-18  
 **Status:** Production Ready ✅  
-**Previous version:** v1.0.0 (2026-01-04)
+**Previous versions:** v2.0.0 (2026-01-11), v1.0.0 (2026-01-04)
 
 ---
-
-## ✨ Features v2.0
+## ✨ Features v3.0
 
 ### Base Functionality (v1.0)
 - ✅ Create archives in `.7z` format
@@ -32,7 +31,7 @@ The utility creates archives in `.7z` format with automatic addition of date and
 - ✅ Support for Cyrillic and special characters (UTF-8)
 - ✅ Support for spaces in paths
 
-### New in v2.0 🆕
+### Added in v2.0
 - ✅ **Archive rotation** — automatic deletion of old copies (MAX_ARCHIVES)
 - ✅ **Compression levels** — 4 levels: Store, Fast, Normal, Ultra (COMPRESSION_LEVEL)
 - ✅ **CPU control** — LOW/HALF/FULL to control processor load (CPU_LOAD)
@@ -41,12 +40,19 @@ The utility creates archives in `.7z` format with automatic addition of date and
 - ✅ **Path validation** — check existence of folders and 7-Zip
 - ✅ **Error handling** — informative messages and proper exit codes
 - ✅ **Auto-create folders** — TARGET_DIR created automatically if doesn't exist
-- ✅ **9 configurable variables** (was 5 in v1.0)
+
+### New in v3.0 🆕
+- ✅ **File logging** — complete operation journal next to each archive (`.log`)
+- ✅ **Integrity check** — automatic archive verification after creation (`7z test`)
+- ✅ **Disk space check** — preventive free space verification (MIN_FREE_MB)
+- ✅ **Log rotation** — automatic log deletion along with old archives
+- ✅ **Warning handling** — continue operation with locked files (rc=1)
+- ✅ **10 configurable variables** (was 9 in v2.0)
 
 ### User Interface
 - ✅ Informative console banners (START → VALIDATION → ARCHIVING → ROTATION → FINISHED)
 - ✅ Color formatting (cyan text on black background)
-- ✅ Window title with date and time
+- ✅ Informative window title (name + version)
 - ✅ Configurable delay before window closes
 - ✅ Display list of current archives after rotation
 
@@ -76,18 +82,17 @@ The utility creates archives in `.7z` format with automatic addition of date and
 
 3. **Configure variables** (open `.bat` file in Notepad):
    ```batch
-   :: ============= BASIC SETTINGS =============
+   :: ============= SETTINGS ==================
    set "SOURCE_DIR=C:\test_source"                    REM Folder to backup
    set "TARGET_DIR=D:\test_backup"                    REM Folder to save archives
    set "SEVEN_ZIP_PATH=C:\Program Files\7-Zip\7z.exe" REM Path to 7z.exe
    set "ARCHIVE_NAME=backup"                          REM Archive name (without extension)
    set "DELAY_SECONDS=10"                             REM Close delay (in seconds)
-   
-   :: ============= NEW SETTINGS v2.0 ===========
-   set "MAX_ARCHIVES=3"                               REM How many archives to keep
+   set "MAX_ARCHIVES=5"                               REM How many archives to keep
    set "COMPRESSION_LEVEL=-mx1"                       REM Compression: -mx0/-mx1/-mx5/-mx9
    set "CPU_LOAD=LOW"                                 REM CPU load: LOW/HALF/FULL
    set "ARCHIVE_PASSWORD="                            REM Password (empty = no password)
+   set "MIN_FREE_MB=200"                              REM Minimum free space (MB)
    ```
 
 4. **Run**:
@@ -104,6 +109,7 @@ set "MAX_ARCHIVES=7"           REM Keep last 7 copies (one week)
 set "COMPRESSION_LEVEL=-mx1"   REM Fast compression (recommended)
 set "CPU_LOAD=LOW"             REM Background mode
 set "ARCHIVE_PASSWORD="        REM No password
+set "MIN_FREE_MB=500"          REM Minimum 500 MB free space
 ```
 
 ---
@@ -113,59 +119,96 @@ set "ARCHIVE_PASSWORD="        REM No password
 ```
 auto-backup-7zip/
 ├── .gitignore                     # Git exclusions
+├── .github/                       # GitHub configurations
 ├── LICENSE                        # MIT License
-├── CHANGELOG.md                   # Change history
+├── CHANGELOG.md                   # Changelog index (links to EN/RU)
+├── CHANGELOG_en.md                # Change history (English)
+├── CHANGELOG_ru.md                # История изменений (русский)
+├── SECURITY.md                    # Security policy
 │
 ├── auto-backup-7zip_ru.bat        # Russian version of script
 ├── auto-backup-7zip_en.bat        # English version of script
 │
-├── README_ru.md                   # Documentation (Russian)
-├── README_en.md                   # Documentation (English)
-├── SPECIFICATION_ru.md            # Requirements specification (Russian)
+├── README.md                      # Short overview
+├── README_en.md                   # Full documentation (English) - this file
+├── README_ru.md                   # Полная документация (русский)
 ├── SPECIFICATION_en.md            # Requirements specification (English)
-├── USER_GUIDE_ru.md               # User guide (Russian)
+├── SPECIFICATION_ru.md            # Спецификация требований (русский)
 ├── USER_GUIDE_en.md               # User guide (English)
+├── USER_GUIDE_ru.md               # Руководство пользователя (русский)
 │
-├── QA_Artifacts/                  # QA documentation (100+ files)
-│   ├── QA_STANDARDS.md            # Quality standards
-│   ├── TEST-PLAN.md               # Test plan
-│   ├── TRACEABILITY-MATRIX.md     # Traceability matrix
+├── QA_Artifacts/                  # QA documentation (125 files)
+│   ├── QA_Artifacts_README.md     # QA documentation index
+│   ├── QA_STANDARDS_en.md         # Quality standards (English)
+│   ├── QA_STANDARDS_ru.md         # Стандарты качества (русский)
+│   ├── TEST-PLAN_en.md            # Test plan (English)
+│   ├── TEST-PLAN_ru.md            # План тестирования (русский)
+│   ├── TRACEABILITY-MATRIX_en.md  # Traceability matrix (English)
+│   ├── TRACEABILITY-MATRIX_ru.md  # Матрица трассировки (русский)
 │   │
-│   ├── requirements/              # 25 requirement documents (REQ-001..025)
-│   ├── test_cases/                # 55 test cases (TC-001..055)
-│   ├── checklists/                # 4 checklists (Smoke & Regression)
-│   ├── bug_reports/               # 2 bug reports (fixed in v2.0)
-│   └── test_results/              # Test execution results
+│   ├── requirements/              # 30 requirements (REQ-001..030)
+│   ├── test_cases/                # 75 test cases (TC-001..075)
+│   ├── checklists/                # 6 testing checklists (CL-001..006)
+│   ├── bug_reports/               # 2 bug reports (BUG-001, BUG-002 - both fixed)
+│   └── test_results/              # 5 test execution reports
 │
-└── examples/                      # Usage examples
-    ├── log_sample.txt             # Sample console output
-    └── screenshots/               # Visual examples
+└── examples/                      # Usage examples and demos
+    ├── README.md                  # Examples documentation
+    ├── example-success.log        # Successful backup log
+    ├── example-warning.log        # Warning scenario log  
+    ├── example-error.log          # Error scenario log
+    ├── screenshots/               # Visual demos
+    │   ├── bat_run_demo_en.png    # English version demo
+    │   ├── bat_run_demo_ru.png    # Russian version demo
+    │   ├── console_output_en.txt  # Console output example (English)
+    │   └── console_output_ru.txt  # Console output example (Russian)
+    └── test_files/                # Sample test files
+        ├── test.txt               # Simple text file
+        ├── тест_кириллица.txt     # Cyrillic filename
+        └── test spaces.txt        # Spaces in filename
 ```
 
 ---
 
-## 🧪 Quality Assurance
+## 💡 Why QA_STANDARDS First?
 
-This project demonstrates professional QA practices:
+This project demonstrates professional **Preventive QA** approach:
 
-**Coverage:**
-- ✅ 25 detailed requirements (REQ-001..025)
-- ✅ 55 test cases (TC-001..055)
-- ✅ 4 testing checklists
-- ✅ 100% requirement coverage
-- ✅ Full traceability matrix (REQ ↔ TC ↔ BUG)
+### Philosophy
+Instead of fixing bugs after they appear, we **prevent** them from the very beginning.
 
-**Testing Strategy:**
-- Smoke testing (3-5 minutes)
-- Functional testing (all 25 requirements)
-- Regression testing (30-45 minutes)
-- Positive & negative testing
-- Validation testing (settings & paths)
+### Practice
+1. **First rules** — create QA_STANDARDS
+2. **Then requirements** — describe SPECIFICATION
+3. **Then development** — write code according to requirements
+4. **Finally testing** — verify compliance
 
-**Bug Management:**
-- BUG-001: Path validation (Fixed in v2.0)
-- BUG-002: Empty folder handling (Fixed in v2.0)
-- 0 open bugs
+### Result
+- ✅ Minimum rework
+- ✅ Maximum quality
+- ✅ Clear structure
+- ✅ Professional approach
+
+---
+
+## 📊 Quality Metrics
+
+### Testing
+- **Requirements Coverage**: 100% (30/30 requirements tested)
+- **v3.0 Smoke Result**: 100% (21/21 test cases passed)
+- **v3.0 Regression Result**: 100% (75/75 test cases passed)
+- **Test Runs**: 5 (v1.0 smoke+regression, v2.0 smoke, v3.0 smoke+regression)
+- **Bugs Found**: 2 (both fixed in releases)
+
+### Documentation
+- **Completeness**: 100%
+- **Accuracy**: 100%
+- **Bilingual**: RU/EN for main files, EN for QA artifacts
+
+### Traceability
+- **REQ → TC**: Full traceability from requirements to test cases (30 REQ → 75 TC)
+- **TC → BUG**: All found issues documented
+- **BUG → Resolution**: All bugs analyzed and fixed
 
 ---
 
@@ -190,22 +233,13 @@ This project demonstrates professional QA practices:
 - ✅ Exit codes (0/1)
 - ✅ 9 configurable variables
 
-### v3.0 (Planned)
-- File logging
-- Extended error handling
-- Additional validations
-
-### Future Versions (TBD)
-
-Functionality for future versions will be determined based on:
-- User feedback
-- Bug reports
-- Feature requests
-
-**Potential directions** (no commitments):
-- GUI interface
-- Incremental backups
-- Cloud synchronization
+### v3.0 ✅ Released (2026-01-18)
+- ✅ File logging (.log files)
+- ✅ Archive integrity check (7z test)
+- ✅ Disk space check (MIN_FREE_MB)
+- ✅ Log file rotation (synced with archives)
+- ✅ Improved warning handling (rc=1 as WARNING)
+- ✅ 10 configurable variables
 
 ---
 
@@ -214,14 +248,14 @@ Functionality for future versions will be determined based on:
 - **[USER_GUIDE_en.md](USER_GUIDE_en.md)** — Detailed user guide
 - **[SPECIFICATION_en.md](SPECIFICATION_en.md)** — Technical specification
 - **[CHANGELOG.md](CHANGELOG.md)** — Change history
-- **[QA_STANDARDS.md](QA_Artifacts/QA_STANDARDS.md)** — Quality standards
-- **[TRACEABILITY-MATRIX.md](QA_Artifacts/TRACEABILITY-MATRIX_en.md)** — Traceability matrix
+- **[QA_STANDARDS_en.md](QA_Artifacts/QA_STANDARDS_en.md)** — Quality standards
+- **[TRACEABILITY-MATRIX_en.md](QA_Artifacts/TRACEABILITY-MATRIX_en.md)** — Traceability matrix
 
 ---
 
 ## 🤝 Development Methodology
 
-Project developed using:
+Project developed with consideration of:
 - **Agile** — iterative development
 - **Preventive QA** — error prevention, not correction
 - **Test-Driven Approach** — testing at every stage
@@ -239,8 +273,7 @@ Standards references:
 
 **Sergey Gulyaev**  
 - Portfolio project demonstrating professional software development and QA practices
-- GitHub: [Coming soon]
-- LinkedIn: [Coming soon]
+- GitHub: [sergo80zxc](https://github.com/sergo80zxc)
 
 ---
 
@@ -250,13 +283,15 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-## 🙏 Acknowledgments
+## 🔗 Useful Links
 
-- **7-Zip** — Igor Pavlov for the excellent compression software
-- **ISTQB** — International testing standards
-- **Agile Community** — For methodology and best practices
+- **7-Zip**: https://www.7-zip.org/
+- **ISTQB**: https://www.istqb.org/
+- **Keep a Changelog**: https://keepachangelog.com/
+- **Semantic Versioning**: https://semver.org/
 
 ---
 
-**Auto Backup 7zip v2.0** — Professional backup automation with complete QA documentation  
-© 2026 Sergey Gulyaev
+**Document Version:** 3.0.0  
+**Last Updated:** 2026-01-18  
+**Project Status:** ✅ Production Ready (v3.0.0 Released)

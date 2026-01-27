@@ -6,6 +6,75 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+
+## [3.0.0] - 2026-01-18
+
+### Added
+- **Logging to file (REQ-026)** — complete journal of all archiving operations
+  - Creates `.log` file alongside each archive
+  - Log header with full settings (paths, parameters, timestamp)
+  - Structured tags: [INFO], [STEP], [WARNING], [ERROR]
+  - Complete capture of 7-Zip output (stdout + stderr)
+  - Records exit codes for debugging
+  - UTF-8 encoding without BOM
+  
+- **Archive integrity check (REQ-027)** — verification after creation
+  - `7z test` command immediately after archiving
+  - Checks CRC and archive structure
+  - Handles three exit codes: SUCCESS (0), WARNING (1), ERROR (2+)
+  - Writes verification results to log
+  - Aborts on critical integrity errors
+  
+- **Disk space check (REQ-028)** — preventive validation
+  - New variable `MIN_FREE_MB` (default: 200)
+  - Check via PowerShell Get-PSDrive
+  - Displays free space in bytes and MB
+  - Aborts if insufficient space
+  - Works for local drives (A-Z:)
+  
+- **Log file rotation (REQ-029)** — synchronizes logs with archives
+  - Deletes `.log` files when corresponding archives are deleted
+  - Pattern: `archive.7z` → `archive.7z.log`
+  - Graceful handling if log is missing
+  - Console messages about log deletion
+  
+- **7-Zip warning code handling (REQ-030)** — graceful degradation
+  - Exit code 1 now handled as WARNING (not ERROR)
+  - Archiving continues even if files are locked
+  - Informative messages about causes (files open in applications)
+  - Uses labels and goto for clean handling of three scenarios (success/warning/error)
+  - Script exits with code 0 on WARNING
+
+- **Documentation:**
+  - Updated Requirements: added REQ-026..REQ-030 (5 new requirements)
+  - Updated Test Cases: added TC-056..TC-075 (20 new test cases)
+  - Updated SPECIFICATION: added section 6.1 "Files opened by other applications"
+  - Updated TRACEABILITY-MATRIX, CHANGELOG, USER_GUIDE for v3.0
+
+### Fixed
+- 7-Zip exit code rc=1 handling now correct (WARNING instead of ERROR)
+- CMD syntax: using goto instead of incompatible else if
+- Code consistency: unified approach to error handling
+
+### Changed
+- Improved console messages (added logging and verification sections)
+- Increased average test coverage: 2.5 TC per requirement (was 2.2)
+- Total lines of code: 502 lines (was ~310 in v2.0)
+
+### Removed Limitations (from v2.0)
+- ✅ No file logging → Added (REQ-026)
+- ✅ No archive integrity check → Added (REQ-027)
+- ✅ No disk space check → Added (REQ-028)
+- ✅ Exit code 1 treated as error → Fixed (REQ-030)
+
+### Remaining Limitations
+- Disk space check works only for local drives (not UNC paths)
+- No incremental/differential backup
+- No GUI interface
+- No built-in scheduler (use Windows Task Scheduler)
+
+---
+
 ## [2.0.0] - 2026-01-11
 
 ### Added
@@ -165,19 +234,17 @@ The following are intentional design decisions for the initial release:
 ## Development Methodology
 
 This project follows **Agile** methodology with iterative development:
-- **v1.0 (Current version)** — MVP with core functionality and known limitations
-- **Future versions** — Evolution based on:
-  - User feedback
-  - Analysis of identified issues and limitations
-  - Priorities and needs
+- **v1.0** (2026-01-04) — MVP with core functionality
+- **v2.0** (2026-01-11) — Enhanced validation and settings
+- **v3.0 (Current version)** (2026-01-18) — Production-ready with logging and verification
 
-Specific functionality for each version is determined iteratively, without fixed planning.
+Each version includes complete QA testing cycle with requirements, test cases, and bug reports.
 
 ---
 
 ## Links
 
-- [Repository](https://github.com/username/auto-backup-7zip)
+- [Repository](https://github.com/sergo80zxc/auto-backup-7zip)
 - [Documentation](README_en.md)
 - [User Guide](USER_GUIDE_en.md)
 - [Technical Specification](SPECIFICATION_en.md)

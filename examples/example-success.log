@@ -1,0 +1,112 @@
+======================================================
+auto-backup-7zip v3.0 - LOG
+Timestamp: 2026-01-18 10:30:45
+------------------------------------------------------
+SOURCE_DIR: "C:\test_source"
+TARGET_DIR: "D:\test_backup"
+SEVEN_ZIP_PATH: "C:\Program Files\7-Zip\7z.exe"
+ARCHIVE_NAME: "backup"
+ARCHIVE_FILE: "backup-2026-01-18_10-30-45.7z"
+LOG_FILE: "backup-2026-01-18_10-30-45.7z.log"
+------------------------------------------------------
+MAX_ARCHIVES: 5
+COMPRESSION_LEVEL: -mx1
+CPU_LOAD: LOW  (mmt=2)
+ARCHIVE_PASSWORD: [EMPTY]
+MIN_FREE_MB: 200
+======================================================
+
+[STEP] Settings validation started
+[INFO] DELAY_SECONDS validation: OK (10)
+[INFO] MAX_ARCHIVES validation: OK (5)
+[INFO] ARCHIVE_PASSWORD validation: OK (empty - no encryption)
+[INFO] COMPRESSION_LEVEL validation: OK (-mx1)
+[INFO] CPU_LOAD validation: OK (LOW - 2 threads)
+[STEP] Settings validation finished: SUCCESS
+
+[STEP] Path validation started
+[INFO] Checking SOURCE_DIR: "C:\test_source"
+[INFO] SOURCE_DIR exists: OK
+[INFO] SOURCE_DIR has content: OK
+[INFO] Checking 7-Zip path: "C:\Program Files\7-Zip\7z.exe"
+[INFO] 7-Zip found: OK
+[INFO] Checking TARGET_DIR: "D:\test_backup"
+[INFO] TARGET_DIR is directory: OK
+[STEP] Path validation finished: SUCCESS
+
+[STEP] Disk free space check started
+[INFO] Target drive: D
+[INFO] Disk free bytes: 214867456000
+[INFO] Disk free MB: 204898
+[INFO] Minimum required MB: 200
+[INFO] Disk space OK
+[STEP] Disk free space check finished: SUCCESS
+
+[STEP] Archive creation started
+[INFO] Archive file: "D:\test_backup\backup-2026-01-18_10-30-45.7z"
+[INFO] Log file: "D:\test_backup\backup-2026-01-18_10-30-45.7z.log"
+[INFO] 7z command options: a -t7z -mx1 -mmt=2 -- "D:\test_backup\backup-2026-01-18_10-30-45.7z" "C:\test_source"
+[INFO] Output below (7-Zip):
+
+7-Zip 23.01 (x64) : Copyright (c) 1999-2023 Igor Pavlov : 2023-06-20
+ 64-bit locale=en_US.UTF-8 Threads:2
+
+Scanning the drive:
+5 files, 2604800 bytes (2544 KiB)
+
+Creating archive: D:\test_backup\backup-2026-01-18_10-30-45.7z
+
+Items to compress: 5
+
+Files read from disk: 5
+Archive size: 2456789 bytes (2400 KiB)
+Everything is Ok
+
+[INFO] 7-Zip exit code: 0
+[STEP] Archive creation finished: SUCCESS
+
+[INFO] Archive size: 2456789 bytes
+
+[STEP] Archive integrity test started (7z t)
+[INFO] Testing archive: "D:\test_backup\backup-2026-01-18_10-30-45.7z"
+[INFO] 7z test output below:
+
+7-Zip 23.01 (x64) : Copyright (c) 1999-2023 Igor Pavlov : 2023-06-20
+ 64-bit locale=en_US.UTF-8 Threads:2
+
+Testing archive: D:\test_backup\backup-2026-01-18_10-30-45.7z
+
+Path = D:\test_backup\backup-2026-01-18_10-30-45.7z
+Type = 7z
+Physical Size = 2456789
+Headers Size = 234
+Method = LZMA2:16m
+Solid = -
+Blocks = 1
+
+Everything is Ok
+
+Files: 5
+Size: 2604800
+Compressed: 2456789
+
+[INFO] 7z test exit code: 0
+[STEP] Archive integrity test finished: SUCCESS
+
+[STEP] Archive rotation started
+[INFO] Current archive count: 4
+[INFO] MAX_ARCHIVES setting: 5
+[INFO] Archives to delete: 0
+[INFO] Rotation: no action needed
+[STEP] Archive rotation finished: SUCCESS
+
+[INFO] Current archives (last 5):
+[INFO]   1) backup-2026-01-18_10-30-45.7z
+[INFO]   2) backup-2026-01-17_15-20-30.7z
+[INFO]   3) backup-2026-01-16_14-10-15.7z
+[INFO]   4) backup-2026-01-15_13-05-00.7z
+
+======================================================
+ARCHIVING PROGRAM COMPLETED
+Execution time: ~4.8 seconds
+======================================================

@@ -149,6 +149,10 @@ Script exits with `exit /b 1` (error) rather than 0 (success), which is importan
 - Automation scripts (calling script can detect failures)
 - Logging systems (monitoring tools can alert on errors)
 
+
+**Version Evolution:**
+- **v2.0 behavior:** Any non-zero errorlevel (`rc!=0`) treated as fatal error, script exits with code 1
+- **v3.0 change:** Exit code 1 (WARNING) is handled separately by REQ-030. In v3.0, `rc=1` allows script to continue with warnings, while `rc>=2` remains fatal. This requirement (REQ-024) describes the base error detection mechanism that REQ-030 extends.
 ---
 
 **Version:** 2.0  

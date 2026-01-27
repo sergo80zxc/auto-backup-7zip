@@ -1,0 +1,63 @@
+======================================================
+auto-backup-7zip v3.0 - LOG
+Timestamp: 2026-01-18 14:15:08
+------------------------------------------------------
+SOURCE_DIR: "C:\important_files"
+TARGET_DIR: "D:\critical_backups"
+SEVEN_ZIP_PATH: "C:\Program Files\7-Zip\7z.exe"
+ARCHIVE_NAME: "critical-backup"
+ARCHIVE_FILE: "critical-backup-2026-01-18_14-15-08.7z"
+LOG_FILE: "critical-backup-2026-01-18_14-15-08.7z.log"
+------------------------------------------------------
+MAX_ARCHIVES: 5
+COMPRESSION_LEVEL: -mx5
+CPU_LOAD: HALF  (mmt=4)
+ARCHIVE_PASSWORD: [SET]
+MIN_FREE_MB: 200
+======================================================
+
+[STEP] Settings validation started
+[INFO] DELAY_SECONDS validation: OK (10)
+[INFO] MAX_ARCHIVES validation: OK (5)
+[INFO] ARCHIVE_PASSWORD validation: OK (password set, encryption enabled)
+[INFO] COMPRESSION_LEVEL validation: OK (-mx5)
+[INFO] CPU_LOAD validation: OK (HALF - 4 threads)
+[STEP] Settings validation finished: SUCCESS
+
+[STEP] Path validation started
+[INFO] Checking SOURCE_DIR: "C:\important_files"
+[INFO] SOURCE_DIR exists: OK
+[INFO] SOURCE_DIR has content: OK
+[INFO] Checking 7-Zip path: "C:\Program Files\7-Zip\7z.exe"
+[INFO] 7-Zip found: OK
+[INFO] Checking TARGET_DIR: "D:\critical_backups"
+[INFO] TARGET_DIR is directory: OK
+[STEP] Path validation finished: SUCCESS
+
+[STEP] Disk free space check started
+[INFO] Target drive: D
+[INFO] Disk free bytes: 157286400
+[INFO] Disk free MB: 150
+[INFO] Minimum required MB: 200
+[ERROR] Not enough disk space. Required: 200 MB, Available: 150 MB
+
+======================================================
+ARCHIVING PROGRAM FAILED
+Error: Insufficient disk space on destination drive
+======================================================
+
+ERROR DETAILS:
+- Required minimum: 200 MB
+- Currently available: 150 MB
+- Shortfall: 50 MB
+
+RECOMMENDED ACTIONS:
+1. Free up space on D: drive (delete old files, empty recycle bin)
+2. Change MIN_FREE_MB to lower value (edit script settings)
+3. Use different drive with more free space (change TARGET_DIR)
+4. Delete old backup archives manually to free space
+
+NOTES:
+- Archiving was prevented before starting (no partial archive created)
+- This prevents failures during archiving due to disk full
+- No data was lost or corrupted

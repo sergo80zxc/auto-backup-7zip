@@ -16,7 +16,9 @@
 
 ## Summary
 
-When SOURCE_DIR is an empty folder (contains no files or subdirectories), the script creates an archive with 0 files inside. The tester initially expected an error or warning, but upon analysis, this was determined to be correct behavior.
+**Initially reported as a bug during TC-001 testing, later reclassified as UX requirement and fixed in v2.0.**
+
+When SOURCE_DIR is an empty folder (contains no files or subdirectories), the script creates an archive with 0 files inside. The tester initially expected an error or warning, but upon analysis, this was determined to be correct behavior for v1.0 (MVP), while v2.0 implements proper validation.
 
 ---
 

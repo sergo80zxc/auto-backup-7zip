@@ -48,7 +48,7 @@
 **Формат:** `BUG-YYY-TC-XXX-<НАЗВАНИЕ-МОДУЛЯ>.md`
 
 **Примеры:**
-- `BUG-001-LIMITATION-PATH-VALIDATION.md`
+- `BUG-001-TC-032-PATH-VALIDATION.md`
 - `BUG-002-TC-001-BACKUP-EMPTY-SOURCE.md`
 
 **Правила:**
@@ -138,8 +138,8 @@ Related Bugs:
 ### 3.3 Структура баг-репорта (Bug Report)
 ```markdown
 ID: BUG-YYY
-Found in: TC-XXX <НАЗВАНИЕ-МОДУЛЯ>
-Found during: CL-XXX <тип> (если найден через чек-лист)
+Found in: TC-XXX - <НАЗВАНИЕ-МОДУЛЯ>
+Found during: CL-XXX - <тип> (если найден через чек-лист)
 Module: <НАЗВАНИЕ-МОДУЛЯ>
 Severity: Critical / Major / Minor
 Priority: High / Medium / Low
@@ -311,6 +311,6 @@ Conclusion:
 
 ---
 
-**Версия:** 2.0  
-**Последнее обновление:** 2026-01-12  
+**Версия:** 3.0  
+**Последнее обновление:** 2026-01-18  
 **Автор:** Sergey Gulyaev

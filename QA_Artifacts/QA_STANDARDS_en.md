@@ -48,7 +48,7 @@ The purpose of this document is to:
 **Format:** `BUG-YYY-TC-XXX-<MODULE-NAME>.md`
 
 **Examples:**
-- `BUG-001-LIMITATION-PATH-VALIDATION.md`
+- `BUG-001-TC-032-PATH-VALIDATION.md`
 - `BUG-002-TC-001-BACKUP-EMPTY-SOURCE.md`
 
 **Rules:**
@@ -138,8 +138,8 @@ Related Bugs:
 ### 3.3 Bug Report Structure
 ```markdown
 ID: BUG-YYY
-Found in: TC-XXX <MODULE-NAME>
-Found during: CL-XXX <n> (if found via checklist)
+Found in: TC-XXX - <MODULE-NAME>
+Found during: CL-XXX - <n> (if found via checklist)
 Module: <MODULE-NAME>
 Severity: Critical / Major / Minor
 Priority: High / Medium / Low
@@ -311,6 +311,6 @@ This is **allowed** because:
 
 ---
 
-**Version:** 2.0  
-**Last Updated:** 2026-01-12  
+**Version:** 3.0  
+**Last Updated:** 2026-01-18  
 **Author:** Sergey Gulyaev
