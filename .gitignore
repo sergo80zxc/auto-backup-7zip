@@ -1,0 +1,18 @@
+# Logs
+*.log
+
+# Generated backups (DO NOT commit real ones)
+*.7z
+
+# Commit notes (not for repo)
+* commit.txt
+*_commit.txt
+
+# BUT allow example files in examples/
+!examples/
+!examples/*.7z
+!examples/*.txt
+!examples/*.png
+!examples/*.log
+!examples/**/*.log
+!examples/**/*.txt
